@@ -1,0 +1,48 @@
+---
+import Base from '@/layouts/Base.astro';
+import { Image } from 'astro:assets';
+import Icono from '@/components/Icono.astro';
+import fachada from '@/assets/taller/fachada-taller-goar.webp';
+import galeria from '@/data/galeria-taller.json';
+import { negocio, proceso } from '@/lib/datos';
+import { negocioLocal } from '@/lib/esquema';
+const d = negocio.direccion;
+// Galería de fotos reales: aparece sola cuando galeria-taller.json tenga elementos.
+const archivos = import.meta.glob<{ default: ImageMetadata }>('@/assets/taller/galeria/*.{webp,jpg,jpeg,png}', { eager: true });
+const fotos = (galeria as { archivo: string; alt: string; pie: string }[]).map((g) => ({ ...g, src: Object.entries(archivos).find(([k]) => k.endsWith(`/${g.archivo}`))?.[1].default })).filter((g) => g.src);
+const wa = `https://wa.me/${negocio.telefono.whatsapp}?text=${encodeURIComponent('Hola, don Rigoberto. Me gustaría visitar el taller. ¿Qué día puede recibirme?')}`;
+---
+<Base titulo="Taller de punto tejido en Moroleón, Guanajuato | GOAR" descripcion="Conoce el taller de Rigoberto Gordillo Alvarado en Jaime Nunó 512, Moroleón. Proveedor textil de cuellos, cintas y pretinas de punto tejido por mayoreo." datos={[negocioLocal]} migas={[{ n: 'Inicio', u: '/' }, { n: 'El taller', u: '/taller/' }]}>
+  <div class="marco">
+    <div class="entrada-taller">
+      <div class="texto">
+        <h1>Un taller de punto tejido en Moroleón</h1>
+        <p class="guia">Cuellos y Textiles GOAR es el taller de {negocio.propietario}. Fabricamos cuellos, cintas, pretinas, acabados y prendas de punto tejido por mayoreo, y los enviamos por paquetería.</p>
+        <p>Cuando nos escribes por WhatsApp hablas directo con el taller. Ahí mismo se revisa tu diseño, se te da el precio y se acuerda el envío.</p>
+        <address>{d.calle}, {d.ciudad}, {d.estado}<br />{d.pais}, C.P. {d.cp}</address>
+        <div class="acciones">
+          <a class="boton" href={negocio.mapa} target="_blank" rel="noopener" data-evento="mapa"><Icono n="mapa" />Abrir en Google Maps</a>
+          <a class="boton linea" href={wa} target="_blank" rel="noopener" data-evento="whatsapp" data-origen="taller"><Icono n="whatsapp" />Avisar que voy</a>
+        </div>
+        <ul class="medios">
+          <li><a class="enlace" href={`tel:${negocio.telefono.internacional}`} data-evento="llamada">{negocio.telefono.visible}</a></li>
+          <li><a class="enlace" href={`mailto:${negocio.correo}`} data-evento="correo">{negocio.correo}</a></li>
+          <li><a class="enlace" href={negocio.facebook} target="_blank" rel="noopener" data-evento="facebook">Facebook de GOAR</a></li>
+        </ul>
+      </div>
+      <figure><Image src={fachada} alt="Fachada rosa del taller GOAR con el número 512 y dos puertas de herrería negra" widths={[480, 760, 1200]} sizes="(max-width: 860px) 100vw, 46vw" quality={80} loading="eager" fetchpriority="high" /><figcaption class="nota-imagen">Fachada del taller. Busca el número 512 entre las dos puertas negras.</figcaption></figure>
+    </div>
+    {fotos.length > 0 && <section class="galeria"><h2>Por dentro</h2><ul>{fotos.map((f) => <li><Image src={f.src!} alt={f.alt} widths={[480, 900]} sizes="(max-width: 860px) 100vw, 46vw" /><p class="nota-imagen">{f.pie}</p></li>)}</ul></section>}
+    <section class="pasos"><h2>De tu idea a tu pedido</h2><ol>{proceso.map((p) => <li><h3>{p.titulo}</h3><p>{p.texto}</p></li>)}</ol><a class="boton" href="/cotizacion/" data-evento="cotizar" data-origen="taller">Armar mi cotización</a></section>
+  </div>
+</Base>
+<style>
+  .marco { padding-block: clamp(32px, 5vw, 72px) var(--aire); }
+  .entrada-taller { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 104px); align-items: center; }
+  .texto { display: grid; gap: 20px; } address { font: 600 1.25rem/1.5 var(--display); color: var(--marino); }
+  .acciones { display: flex; flex-wrap: wrap; gap: 12px; } .medios { display: flex; flex-wrap: wrap; gap: 2px 28px; } .medios a { display: inline-block; padding-block: 9px; }
+  figure img { width: 100%; aspect-ratio: 4 / 4.8; object-fit: cover; object-position: 50% 75%; }
+  .galeria { margin-top: var(--aire); } .galeria ul { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 28px; }
+  .pasos { margin-top: var(--aire); } ol { counter-reset: p; margin-block: 32px 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 36px clamp(28px, 6vw, 104px); } ol li { counter-increment: p; display: grid; grid-template-columns: 60px 1fr; gap: 6px 0; } ol li::before { content: counter(p); grid-row: span 2; font: 600 2.4rem/1 var(--display); color: var(--oro-tinta); } ol p { color: var(--gris); }
+  @media (max-width: 860px) { .entrada-taller, ol, .galeria ul { grid-template-columns: 1fr; } .acciones .boton { width: 100%; } figure { margin-inline: calc(var(--margen) * -1); } figure figcaption { margin-inline: var(--margen); } }
+</style>

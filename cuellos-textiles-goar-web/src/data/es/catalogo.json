@@ -1,0 +1,342 @@
+{
+  "familias": [
+    {
+      "id": "cuellos",
+      "nombre": "Cuellos",
+      "titulo": "Cuellos de punto tejido por mayoreo",
+      "intro": "Lisos, rayados, con letras o con textura, para polos, uniformes escolares y ropa deportiva. Dinos el color de tu tela y tejemos el cuello a juego.",
+      "seoTitulo": "Cuellos tejidos para polo y uniforme por mayoreo",
+      "seoDescripcion": "Fabricamos cuellos tejidos lisos, rayados, escolares, deportivos y con letras en Moroleón, Gto. Desde {{cuello-liso-rayado}} MXN por pieza y pedidos desde 100 piezas.",
+      "imagen": "cuellos-en-abanico"
+    },
+    {
+      "id": "cintas",
+      "nombre": "Cintas",
+      "titulo": "Cintas de punto tejido para pants, chamarras y acabados",
+      "intro": "Lisas o con franjas, en el ancho y los colores que lleve tu prenda.",
+      "seoTitulo": "Fabricación de cintas textiles de punto tejido",
+      "seoDescripcion": "Cintas de punto tejido lisas y rayadas para pants, chamarras y uniformes. Fabricación por mayoreo en Moroleón, Guanajuato, con tus colores y medidas.",
+      "imagen": "cinta-pants-dos-franjas"
+    },
+    {
+      "id": "pretinas-y-punos",
+      "nombre": "Pretinas y puños",
+      "titulo": "Pretinas, puños y piezas de hombro",
+      "intro": "Remates tejidos para la cintura, las mangas y el hombro. Los hacemos a la medida de tu patrón.",
+      "seoTitulo": "Pretinas de punto tejido, puños y hombros",
+      "seoDescripcion": "Pretinas dobles, pretina hilo 3/30, puños y piezas de hombro de punto tejido por mayoreo. Taller en Moroleón, Guanajuato. Cotiza por WhatsApp.",
+      "imagen": "punos-marino"
+    },
+    {
+      "id": "prendas-de-punto",
+      "nombre": "Prendas de punto",
+      "titulo": "Playeras y polos de punto tejido",
+      "intro": "Prendas completas tejidas, listas para tu marca. También cotizamos suéteres para caballero: mándanos una foto de referencia.",
+      "seoTitulo": "Playeras y polos de punto tejido por mayoreo",
+      "seoDescripcion": "Playeras y polos de punto tejido para tu marca, desde 100 piezas. Precio base de {{prenda-punto}} MXN. Taller textil en Moroleón, Guanajuato.",
+      "imagen": "polo-blanca-rayas-verticales"
+    }
+  ],
+  "categorias": [
+    {
+      "id": "lisos",
+      "nombre": "Cuellos lisos",
+      "imagen": "suelto-liso-marino",
+      "url": "/catalogo/cuellos/cuello-liso/"
+    },
+    {
+      "id": "rayados",
+      "nombre": "Cuellos rayados",
+      "imagen": "suelto-rojo-franjas",
+      "url": "/catalogo/cuellos/cuello-rayado/"
+    },
+    {
+      "id": "letras",
+      "nombre": "Cuellos con letras",
+      "imagen": "suelto-letras",
+      "url": "/catalogo/cuellos/cuello-con-letras/"
+    },
+    {
+      "id": "escolares",
+      "nombre": "Cuellos escolares",
+      "imagen": "suelto-escolar-blanco",
+      "url": "/catalogo/cuellos/cuello-escolar/"
+    },
+    {
+      "id": "deportivos",
+      "nombre": "Cuellos deportivos",
+      "imagen": "suelto-tricolor",
+      "url": "/catalogo/cuellos/cuello-deportivo/"
+    },
+    {
+      "id": "dobles",
+      "nombre": "Cuellos dobles",
+      "imagen": "suelto-doble",
+      "url": "/catalogo/cuellos/cuello-doble/"
+    },
+    {
+      "id": "texturizados",
+      "nombre": "Cuellos texturizados",
+      "imagen": "suelto-rombos",
+      "url": "/catalogo/cuellos/cuello-texturizado/"
+    },
+    {
+      "id": "cintas",
+      "nombre": "Cintas textiles",
+      "imagen": "cintas-colores",
+      "url": "/catalogo/cintas/"
+    },
+    {
+      "id": "pretinas",
+      "nombre": "Pretinas",
+      "imagen": "pretina-doblada-marino",
+      "url": "/catalogo/pretinas-y-punos/"
+    },
+    {
+      "id": "punos",
+      "nombre": "Puños",
+      "imagen": "punos-verdes-franjas",
+      "url": "/catalogo/pretinas-y-punos/punos-y-hombro/"
+    },
+    {
+      "id": "hombro",
+      "nombre": "Piezas para hombro",
+      "imagen": "piezas-hombro",
+      "url": "/catalogo/pretinas-y-punos/punos-y-hombro/"
+    },
+    {
+      "id": "prendas",
+      "nombre": "Prendas de punto",
+      "imagen": "polo-rayas-crudo",
+      "url": "/catalogo/prendas-de-punto/"
+    }
+  ],
+  "aplicaciones": [
+    {
+      "id": "uniforme-escolar",
+      "nombre": "Uniforme escolar"
+    },
+    {
+      "id": "polo",
+      "nombre": "Playera polo"
+    },
+    {
+      "id": "deportiva",
+      "nombre": "Ropa deportiva"
+    },
+    {
+      "id": "pants",
+      "nombre": "Pants"
+    },
+    {
+      "id": "chamarra",
+      "nombre": "Chamarra"
+    },
+    {
+      "id": "casual",
+      "nombre": "Ropa casual y marca propia"
+    }
+  ],
+  "sectores": [
+    {
+      "id": "uniformes",
+      "nombre": "Fabricantes de uniformes",
+      "texto": "Cuellos, cintas y pretinas con los colores de cada escuela o empresa. Guarda tu diseño y úsalo como referencia cuando vuelvas a pedir.",
+      "productos": [
+        "cuello-escolar",
+        "cuello-con-letras",
+        "cinta-para-pants",
+        "pretina-doble"
+      ],
+      "slug": "uniformes-escolares",
+      "imagen": "cuellos-en-abanico",
+      "h1": "Cuellos, cintas y pretinas para uniformes escolares",
+      "intro": "Tejemos el cuello del polo, la cinta del pants y la pretina con los colores de la escuela, para que las piezas del uniforme combinen entre sí.",
+      "seoTitulo": "Cuellos escolares por mayoreo para uniformes",
+      "seoDescripcion": "Cuellos escolares, cintas para pants y pretinas de punto tejido con los colores de cada escuela. Pedidos desde 100 piezas. Taller en Moroleón, Guanajuato.",
+      "mandar": [
+        "Una foto del uniforme o una muestra de la tela, para igualar el color.",
+        "Las medidas del cuello por talla, si ya las tienes.",
+        "Cuántas piezas necesitas y para qué fecha."
+      ],
+      "dudas": [
+        {
+          "p": "¿Pueden repetir el mismo cuello para el siguiente ciclo?",
+          "r": "Guarda la imagen de tu diseño y el mensaje de tu cotización: ahí quedan los colores, las franjas y las medidas para pedirlo otra vez. El taller te confirma la disponibilidad del hilo."
+        },
+        {
+          "p": "¿El cuello puede llevar las siglas de la escuela?",
+          "r": "Sí, el cuello con letras es parte del catálogo. Si quieres un escudo o un dibujo, mándanos la imagen y te decimos si se puede tejer."
+        }
+      ]
+    },
+    {
+      "id": "talleres",
+      "nombre": "Talleres de ropa",
+      "texto": "Tú coses la prenda y nosotros tejemos el cuello, la pretina o el puño. Mándanos una muestra o tus medidas y cotizamos sobre eso.",
+      "productos": [
+        "cuello-liso",
+        "punos-y-hombro",
+        "pretina-doble",
+        "pretina-doble-hilo-3-30"
+      ],
+      "slug": "talleres-de-ropa",
+      "imagen": "mesa-componentes",
+      "h1": "Cuellos, puños y pretinas para tu taller de costura",
+      "intro": "Tú cortas y coses la prenda. Nosotros te entregamos el cuello, el puño, la pieza de hombro o la pretina, tejidos a la medida de tu patrón.",
+      "seoTitulo": "Cuellos, puños y pretinas para talleres de ropa",
+      "seoDescripcion": "Proveedor de cuellos tejidos, puños, piezas de hombro y pretinas de punto para talleres de confección. A la medida de tu patrón, desde 100 piezas.",
+      "mandar": [
+        "El largo y el ancho de la pieza, o una muestra física.",
+        "El tipo de tela con la que la vas a coser.",
+        "El color, con una foto a luz de día o un retazo."
+      ],
+      "dudas": [
+        {
+          "p": "¿Puedo mandar una pieza de muestra?",
+          "r": "Sí. Escríbenos por WhatsApp para ponernos de acuerdo. El taller está en Jaime Nunó 512, en Moroleón, y también puedes llevarla en persona."
+        },
+        {
+          "p": "¿Puedo pedir sólo los puños, sin las piezas de hombro?",
+          "r": "Sí, elige “Sólo puños” o “Sólo hombro” en la ficha del producto. Como el precio publicado es del conjunto, esa opción se cotiza aparte."
+        }
+      ]
+    },
+    {
+      "id": "marcas",
+      "nombre": "Marcas de ropa",
+      "texto": "Iniciales, franjas y combinaciones propias en el cuello, o la playera tejida completa con tu diseño.",
+      "productos": [
+        "cuello-con-letras",
+        "cuello-texturizado",
+        "polo-tejida-rayas-verticales",
+        "polo-tejida-azul-marino"
+      ],
+      "slug": "marcas-de-ropa",
+      "imagen": "prendas-componentes",
+      "h1": "Punto tejido para marcas de ropa",
+      "intro": "Un cuello con tus iniciales, una combinación que sólo use tu marca o la playera completa tejida. Diséñalo aquí y mándanoslo para revisarlo.",
+      "seoTitulo": "Fabricante de punto tejido para marcas de ropa",
+      "seoDescripcion": "Cuellos con iniciales, texturas, cintas y playeras de punto tejido para tu marca de ropa. Diseña en línea y cotiza desde 100 piezas con el taller.",
+      "mandar": [
+        "Tu diseño del estudio, un boceto o fotos de referencia.",
+        "Las tallas y cuántas piezas quieres de cada una.",
+        "Si buscas sólo el componente o la prenda completa."
+      ],
+      "dudas": [
+        {
+          "p": "Apenas estoy empezando. ¿Puedo pedir menos de 100 piezas?",
+          "r": "El pedido mínimo es de 100 piezas. Puedes juntar varios modelos en una sola solicitud y el taller te dice si es posible combinarlos."
+        },
+        {
+          "p": "¿Hacen la prenda completa?",
+          "r": "Sí, playeras y polos de punto tejido, con precio base publicado. Si tu diseño es distinto a los del catálogo, se cotiza aparte."
+        }
+      ]
+    },
+    {
+      "id": "distribuidores",
+      "nombre": "Distribuidores",
+      "texto": "Colores básicos y combinaciones que tus clientes ya te piden. Arma un solo pedido con varios modelos y te lo cotizamos junto.",
+      "productos": [
+        "cuello-liso",
+        "cuello-rayado",
+        "cinta-lisa-o-rayada",
+        "pretina-doble"
+      ],
+      "slug": "distribuidores-textiles",
+      "imagen": "cintas-colores",
+      "h1": "Cuellos y cintas tejidas para distribuidores",
+      "intro": "Arma un pedido con los colores y modelos que más te piden, y cotízalo completo en un solo mensaje, directo con el taller.",
+      "seoTitulo": "Proveedor de cuellos y cintas tejidas por mayoreo",
+      "seoDescripcion": "Cuellos lisos y rayados, cintas y pretinas de punto tejido para mercerías y distribuidores. Compra directo al taller en Moroleón, Guanajuato.",
+      "mandar": [
+        "La lista de modelos y colores, con la cantidad de cada uno.",
+        "La ciudad de entrega, para cotizar el envío.",
+        "Si vas a pedir de forma constante, cada cuánto."
+      ],
+      "dudas": [
+        {
+          "p": "¿Hay precio especial por volumen?",
+          "r": "Los precios publicados son base. El precio final se define según el diseño, el material, las medidas y la cantidad, así que incluye tus cantidades reales al cotizar."
+        },
+        {
+          "p": "¿Mandan a otros estados?",
+          "r": "Sí, por paquetería y con guía de rastreo. El costo y la forma de pago del envío se acuerdan en la cotización."
+        }
+      ]
+    },
+    {
+      "id": "deportiva",
+      "nombre": "Fabricantes de ropa deportiva",
+      "texto": "Cintas laterales para pants, cintas para chamarra y cuellos deportivos con los colores del equipo.",
+      "productos": [
+        "cinta-para-pants",
+        "cinta-para-chamarra",
+        "cuello-deportivo",
+        "pretina-doble"
+      ],
+      "slug": "ropa-deportiva",
+      "imagen": "cinta-pants-dos-franjas",
+      "h1": "Cintas, cuellos y pretinas para ropa deportiva",
+      "intro": "La franja lateral del pants, la cinta de la chamarra, el cuello del polo y la pretina, con los colores del equipo.",
+      "seoTitulo": "Cintas para pants y cuellos para ropa deportiva",
+      "seoDescripcion": "Cintas laterales para pants, cintas para chamarra, cuellos deportivos y pretinas de punto tejido con los colores de tu equipo, desde 100 piezas.",
+      "mandar": [
+        "Los colores del equipo o una foto del uniforme.",
+        "El ancho de la cinta y el largo que lleva cada prenda.",
+        "Cuántas prendas vas a hacer."
+      ],
+      "dudas": [
+        {
+          "p": "¿Cuánta cinta necesito para un pants?",
+          "r": "Depende de la talla y de si la cinta va en los dos lados. Mándanos el largo del costado de tu pants y el número de prendas, y lo calculamos contigo."
+        },
+        {
+          "p": "¿Puedo poner el número o el nombre del equipo?",
+          "r": "En el estudio puedes escribir letras y números para darte una idea. El taller revisa el tamaño y la posición antes de confirmarte."
+        }
+      ]
+    }
+  ],
+  "proceso": [
+    {
+      "titulo": "Elige o diseña",
+      "texto": "Agrega productos del catálogo a tu cotización o arma el tuyo en el estudio de diseño."
+    },
+    {
+      "titulo": "Envía tu solicitud",
+      "texto": "Llega completa por WhatsApp: modelos, colores, medidas y cantidades. Ahí mismo puedes adjuntar fotos o tu boceto."
+    },
+    {
+      "titulo": "Recibe el precio final",
+      "texto": "Revisamos si se puede fabricar, el hilo, el acabado y el destino. Te confirmamos precio, tiempo y envío antes de empezar."
+    },
+    {
+      "titulo": "Fabricamos y enviamos",
+      "texto": "Al terminar, mandamos tu pedido por paquetería y te damos la guía de rastreo."
+    }
+  ],
+  "preguntas": [
+    {
+      "p": "¿Cuál es el pedido mínimo?",
+      "r": "100 piezas. Si quieres combinar varios modelos o colores para llegar a esa cantidad, agrégalos a tu cotización y el taller te dice si es posible."
+    },
+    {
+      "p": "¿Los precios publicados son finales?",
+      "r": "No, son precios base. El precio final depende del diseño, el material, las medidas y la cantidad, y te lo confirmamos por WhatsApp antes de empezar a fabricar."
+    },
+    {
+      "p": "¿Cómo se paga el envío?",
+      "r": "Se acuerda en la cotización. Si quedamos en que lo pagas al recibir, le pagas directamente a la paquetería. En todos los casos te damos la guía de rastreo."
+    },
+    {
+      "p": "¿Puedo pedir un diseño que no está en el catálogo?",
+      "r": "Sí. Mándanos una foto, un boceto o una pieza de muestra. El taller revisa si se puede tejer y te da el precio."
+    },
+    {
+      "p": "¿Puedo pagar en esta página?",
+      "r": "No. Aquí sólo armas tu solicitud. El precio, el pago y la entrega se acuerdan directamente con el taller."
+    }
+  ]
+}

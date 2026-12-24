@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cuellos-textiles-goar.vercel.app/sitemap-index.xml

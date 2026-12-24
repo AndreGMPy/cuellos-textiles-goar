@@ -1,0 +1,413 @@
+{
+ "cuello-marino-franja-blanca": {
+  "archivo": "cuello-marino-franja-blanca.webp",
+  "alt": "Cuello tejido azul marino con una franja blanca en la orilla",
+  "tipo": "ilustrativa"
+ },
+ "cuello-blanco-franja-roja-marino": {
+  "archivo": "cuello-blanco-franja-roja-marino.webp",
+  "alt": "Cuello tejido blanco con franja roja y orilla azul marino",
+  "tipo": "ilustrativa"
+ },
+ "cuello-rojo-franja-blanca-marino": {
+  "archivo": "cuello-rojo-franja-blanca-marino.webp",
+  "alt": "Cuello tejido rojo con franjas blanca y azul marino",
+  "tipo": "ilustrativa"
+ },
+ "cuello-gris-franja-blanca": {
+  "archivo": "cuello-gris-franja-blanca.webp",
+  "alt": "Cuello tejido gris jaspe con franja blanca",
+  "tipo": "ilustrativa"
+ },
+ "cuello-blanco-orilla-marino": {
+  "archivo": "cuello-blanco-orilla-marino.webp",
+  "alt": "Cuello tejido blanco con orilla azul marino",
+  "tipo": "ilustrativa"
+ },
+ "cuello-marino-franja-blanca-roja": {
+  "archivo": "cuello-marino-franja-blanca-roja.webp",
+  "alt": "Cuello tejido azul marino con franjas blanca y roja",
+  "tipo": "ilustrativa"
+ },
+ "cuello-liso-blanco": {
+  "archivo": "cuello-liso-blanco.webp",
+  "alt": "Cuello liso de punto tejido en blanco",
+  "tipo": "ilustrativa"
+ },
+ "cuello-liso-marino": {
+  "archivo": "cuello-liso-marino.webp",
+  "alt": "Cuello liso de punto tejido en azul marino",
+  "tipo": "ilustrativa"
+ },
+ "cuello-liso-redondo-blanco": {
+  "archivo": "cuello-liso-redondo-blanco.webp",
+  "alt": "Cuello liso de puntas redondas en blanco",
+  "tipo": "ilustrativa"
+ },
+ "cuello-liso-redondo-marino": {
+  "archivo": "cuello-liso-redondo-marino.webp",
+  "alt": "Cuello liso de puntas redondas en azul marino",
+  "tipo": "ilustrativa"
+ },
+ "cuello-alto-blanco": {
+  "archivo": "cuello-alto-blanco.webp",
+  "alt": "Cuello alto tejido en blanco con botón",
+  "tipo": "ilustrativa"
+ },
+ "cuello-alto-marino": {
+  "archivo": "cuello-alto-marino.webp",
+  "alt": "Cuello alto tejido en azul marino con botón",
+  "tipo": "ilustrativa"
+ },
+ "cuello-detalle-hojas": {
+  "archivo": "cuello-detalle-hojas.webp",
+  "alt": "Cuello blanco con un detalle de hojas en azul",
+  "tipo": "ilustrativa"
+ },
+ "cuello-iniciales-am": {
+  "archivo": "cuello-iniciales-am.webp",
+  "alt": "Cuello azul cielo con las iniciales A·M en azul marino",
+  "tipo": "ilustrativa"
+ },
+ "cuello-iniciales-rt": {
+  "archivo": "cuello-iniciales-rt.webp",
+  "alt": "Cuello rayado azul y blanco con las iniciales R.T. en rojo",
+  "tipo": "ilustrativa"
+ },
+ "cuello-detalle-puntos": {
+  "archivo": "cuello-detalle-puntos.webp",
+  "alt": "Cuello blanco con puntos y orilla azul ondulada",
+  "tipo": "ilustrativa"
+ },
+ "cuello-detalle-flor": {
+  "archivo": "cuello-detalle-flor.webp",
+  "alt": "Cuello azul cielo con flores blancas y orilla ondulada",
+  "tipo": "ilustrativa"
+ },
+ "cuello-detalle-rosa": {
+  "archivo": "cuello-detalle-rosa.webp",
+  "alt": "Cuello rosa con orilla floral",
+  "tipo": "ilustrativa"
+ },
+ "cuello-sport-blanco": {
+  "archivo": "cuello-sport-blanco.webp",
+  "alt": "Cuello deportivo tejido en blanco",
+  "tipo": "ilustrativa"
+ },
+ "cuello-sport-arena": {
+  "archivo": "cuello-sport-arena.webp",
+  "alt": "Cuello deportivo tejido en arena",
+  "tipo": "ilustrativa"
+ },
+ "cuello-sport-negro": {
+  "archivo": "cuello-sport-negro.webp",
+  "alt": "Cuello deportivo tejido en negro",
+  "tipo": "ilustrativa"
+ },
+ "cuello-sport-gris": {
+  "archivo": "cuello-sport-gris.webp",
+  "alt": "Cuello deportivo tejido en gris jaspe",
+  "tipo": "ilustrativa"
+ },
+ "cuello-sport-marino": {
+  "archivo": "cuello-sport-marino.webp",
+  "alt": "Cuello deportivo tejido en azul marino",
+  "tipo": "ilustrativa"
+ },
+ "cuello-sport-redondo-blanco": {
+  "archivo": "cuello-sport-redondo-blanco.webp",
+  "alt": "Cuello deportivo blanco de puntas redondas",
+  "tipo": "ilustrativa"
+ },
+ "cuello-textura-marfil": {
+  "archivo": "cuello-textura-marfil.webp",
+  "alt": "Cuello acanalado color marfil",
+  "tipo": "ilustrativa"
+ },
+ "cuello-textura-marino": {
+  "archivo": "cuello-textura-marino.webp",
+  "alt": "Cuello acanalado azul marino",
+  "tipo": "ilustrativa"
+ },
+ "cuello-textura-gris": {
+  "archivo": "cuello-textura-gris.webp",
+  "alt": "Cuello de punto grueso en gris",
+  "tipo": "ilustrativa"
+ },
+ "cuello-textura-cafe": {
+  "archivo": "cuello-textura-cafe.webp",
+  "alt": "Cuello de punto grueso en café",
+  "tipo": "ilustrativa"
+ },
+ "cuello-textura-jaspe": {
+  "archivo": "cuello-textura-jaspe.webp",
+  "alt": "Cuello jaspeado azul marino y blanco",
+  "tipo": "ilustrativa"
+ },
+ "cuello-textura-crudo": {
+  "archivo": "cuello-textura-crudo.webp",
+  "alt": "Cuello de punto grueso color crudo",
+  "tipo": "ilustrativa"
+ },
+ "cuellos-escolares": {
+  "archivo": "cuellos-escolares.webp",
+  "alt": "Seis cuellos tejidos con franjas en azul marino, blanco, rojo y gris",
+  "tipo": "ilustrativa"
+ },
+ "cuellos-lisos": {
+  "archivo": "cuellos-lisos.webp",
+  "alt": "Seis cuellos lisos tejidos en blanco y azul marino, con tres formas distintas",
+  "tipo": "ilustrativa"
+ },
+ "cuellos-personalizados": {
+  "archivo": "cuellos-personalizados.webp",
+  "alt": "Seis cuellos tejidos con iniciales, puntos y flores",
+  "tipo": "ilustrativa"
+ },
+ "cuellos-sport": {
+  "archivo": "cuellos-sport.webp",
+  "alt": "Seis cuellos deportivos tejidos en blanco, arena, negro, gris y azul marino",
+  "tipo": "ilustrativa"
+ },
+ "cuellos-con-textura": {
+  "archivo": "cuellos-con-textura.webp",
+  "alt": "Seis cuellos tejidos con textura acanalada y jaspeada",
+  "tipo": "ilustrativa"
+ },
+ "cinta-lisa-o-rayada": {
+  "archivo": "cinta-lisa-o-rayada.webp",
+  "alt": "Dos rollos de cinta tejida azul marino, una lisa y otra con franja blanca",
+  "tipo": "ilustrativa"
+ },
+ "cinta-para-pants": {
+  "archivo": "cinta-para-pants.webp",
+  "alt": "Rollo de cinta tejida azul marino con dos franjas blancas",
+  "tipo": "ilustrativa"
+ },
+ "cinta-para-chamarra": {
+  "archivo": "cinta-para-chamarra.webp",
+  "alt": "Rollo de cinta tejida azul marino con una franja blanca al centro",
+  "tipo": "ilustrativa"
+ },
+ "cinta-textil": {
+  "archivo": "cinta-textil.webp",
+  "alt": "Ocho cintas tejidas lisas y rayadas en varios colores",
+  "tipo": "ilustrativa"
+ },
+ "pretina-doble": {
+  "archivo": "pretina-doble.webp",
+  "alt": "Rollo de pretina doble azul marino que muestra su interior claro",
+  "tipo": "ilustrativa"
+ },
+ "pretina-doble-hilo-3-30": {
+  "archivo": "pretina-doble-hilo-3-30.webp",
+  "alt": "Rollo de pretina tejida azul marino con franja clara ancha",
+  "tipo": "ilustrativa"
+ },
+ "polo-blanca": {
+  "archivo": "polo-blanca.webp",
+  "alt": "Playera tipo polo de punto tejido blanca con textura al frente",
+  "tipo": "ilustrativa"
+ },
+ "polo-blanca-rayas-verticales": {
+  "archivo": "polo-blanca-rayas-verticales.webp",
+  "alt": "Playera tipo polo tejida blanca con rayas verticales azul marino",
+  "tipo": "ilustrativa"
+ },
+ "polo-azul-marino-textura": {
+  "archivo": "polo-azul-marino-textura.webp",
+  "alt": "Playera tipo polo de punto tejido azul marino",
+  "tipo": "ilustrativa"
+ },
+ "playera-blanca-rayas-azul-marino": {
+  "archivo": "playera-blanca-rayas-azul-marino.webp",
+  "alt": "Playera tejida blanca con rayas horizontales azul marino",
+  "tipo": "ilustrativa"
+ },
+ "playera-azul-marino-rayas-blancas": {
+  "archivo": "playera-azul-marino-rayas-blancas.webp",
+  "alt": "Playera tejida azul marino con rayas horizontales blancas",
+  "tipo": "ilustrativa"
+ },
+ "suelto-liso-marino": {
+  "archivo": "assets-goar-v2/productos/cuellos/cuello-liso-azul-marino.webp",
+  "alt": "Cuello liso de punto azul marino, suelto y extendido",
+  "tipo": "ilustrativa"
+ },
+ "suelto-liso-blanco": {
+  "archivo": "assets-goar-v2/productos/cuellos/cuello-liso-blanco.webp",
+  "alt": "Cuello liso de punto blanco, suelto y extendido",
+  "tipo": "ilustrativa"
+ },
+ "suelto-liso-negro": {
+  "archivo": "assets-goar-v2/productos/cuellos/cuello-liso-negro.webp",
+  "alt": "Cuello liso de punto negro con las puntas dobladas al frente",
+  "tipo": "ilustrativa"
+ },
+ "suelto-escolar-marino": {
+  "archivo": "assets-goar-v2/productos/cuellos/cuello-escolar-marino-con-franjas-blancas.webp",
+  "alt": "Cuello escolar azul marino con franjas blancas en la orilla",
+  "tipo": "ilustrativa"
+ },
+ "suelto-escolar-blanco": {
+  "archivo": "assets-goar-v2/productos/cuellos/cuello-escolar-blanco-con-franjas-marino.webp",
+  "alt": "Cuello escolar blanco con dos franjas azul marino",
+  "tipo": "ilustrativa"
+ },
+ "suelto-rojo-franjas": {
+  "archivo": "assets-goar-v2/productos/cuellos/cuello-deportivo-rojo.webp",
+  "alt": "Cuello rojo de punto con dos franjas blancas",
+  "tipo": "ilustrativa"
+ },
+ "suelto-tricolor": {
+  "archivo": "assets-goar-v2/productos/cuellos/cuello-deportivo-tricolor.webp",
+  "alt": "Cuello deportivo azul marino con líneas roja y blanca",
+  "tipo": "ilustrativa"
+ },
+ "suelto-letras": {
+  "archivo": "assets-goar-v2/productos/cuellos/cuello-con-letras-tejidas.webp",
+  "alt": "Cuello verde con la palabra EQUIPO tejida en color marfil",
+  "tipo": "ilustrativa"
+ },
+ "suelto-iniciales": {
+  "archivo": "assets-goar-v2/productos/cuellos/cuello-con-iniciales.webp",
+  "alt": "Cuello color vino con las iniciales AB en una punta",
+  "tipo": "ilustrativa"
+ },
+ "suelto-doble": {
+  "archivo": "assets-goar-v2/productos/cuellos/cuello-doble-tejido.webp",
+  "alt": "Cuello doble azul marino con la orilla en azul cielo",
+  "tipo": "ilustrativa"
+ },
+ "suelto-rombos": {
+  "archivo": "assets-goar-v2/productos/cuellos/cuello-con-rombos.webp",
+  "alt": "Cuello beige con rombos en relieve",
+  "tipo": "ilustrativa"
+ },
+ "cinta-verde-lisa": {
+  "archivo": "assets-goar-v2/productos/cintas/cinta-lisa.webp",
+  "alt": "Rollo de cinta lisa de punto en verde",
+  "tipo": "ilustrativa"
+ },
+ "cinta-vino-rayada": {
+  "archivo": "assets-goar-v2/productos/cintas/cinta-rayada.webp",
+  "alt": "Rollo de cinta color vino con líneas claras",
+  "tipo": "ilustrativa"
+ },
+ "cinta-tricolor": {
+  "archivo": "assets-goar-v2/productos/cintas/cinta-tricolor.webp",
+  "alt": "Rollo de cinta tejida en verde, blanco y rojo",
+  "tipo": "ilustrativa"
+ },
+ "cintas-colores": {
+  "archivo": "assets-goar-v2/productos/cintas/muestrario-de-cintas.webp",
+  "alt": "Cinco rollos de cinta tejida en azul marino, crudo, azul cielo, vino y verde",
+  "tipo": "ilustrativa"
+ },
+ "cinta-pants-dos-franjas": {
+  "archivo": "assets-goar-v2/productos/cintas/cinta-deportiva-para-pants.webp",
+  "alt": "Rollo de cinta azul marino con dos franjas blancas, para pants",
+  "tipo": "ilustrativa"
+ },
+ "cinta-chamarra-gris": {
+  "archivo": "assets-goar-v2/productos/cintas/cinta-para-chamarra.webp",
+  "alt": "Rollo de cinta negra con una franja gris al centro, para chamarra",
+  "tipo": "ilustrativa"
+ },
+ "pretina-doblada-marino": {
+  "archivo": "assets-goar-v2/productos/pretinas/pretina-doble.webp",
+  "alt": "Pretina doble azul marino de punto acanalado, doblada sobre sí misma",
+  "tipo": "ilustrativa"
+ },
+ "pretina-fina-gris": {
+  "archivo": "assets-goar-v2/productos/pretinas/pretina-doble-hilo-3-30.webp",
+  "alt": "Pretina gris de punto fino",
+  "tipo": "ilustrativa"
+ },
+ "punos-marino": {
+  "archivo": "assets-goar-v2/productos/punos/punos-lisos.webp",
+  "alt": "Par de puños azul marino de punto acanalado",
+  "tipo": "ilustrativa"
+ },
+ "punos-verdes-franjas": {
+  "archivo": "assets-goar-v2/productos/punos/punos-deportivos-rayados.webp",
+  "alt": "Par de puños verdes con dos franjas blancas",
+  "tipo": "ilustrativa"
+ },
+ "piezas-hombro": {
+  "archivo": "assets-goar-v2/productos/punos/piezas-para-hombro.webp",
+  "alt": "Dos piezas de punto azul cielo para hombro",
+  "tipo": "ilustrativa"
+ },
+ "polo-blanca-cuello-abierto": {
+  "archivo": "assets-goar-v2/productos/prendas/polo-de-cuello-abierto.webp",
+  "alt": "Polo blanca de punto con cuello abierto",
+  "tipo": "ilustrativa"
+ },
+ "polo-marino-rombos": {
+  "archivo": "assets-goar-v2/productos/prendas/polo-con-textura-geometrica.webp",
+  "alt": "Polo azul marino de punto con rombos en relieve",
+  "tipo": "ilustrativa"
+ },
+ "polo-rayas-crudo": {
+  "archivo": "assets-goar-v2/productos/prendas/polo-de-rayas-verticales.webp",
+  "alt": "Polo en color crudo con rayas verticales y cuello azul marino",
+  "tipo": "ilustrativa"
+ },
+ "playera-rayas-delgadas": {
+  "archivo": "assets-goar-v2/productos/prendas/playera-de-rayas-horizontales.webp",
+  "alt": "Playera blanca de punto con rayas horizontales delgadas en azul marino",
+  "tipo": "ilustrativa"
+ },
+ "cuellos-en-abanico": {
+  "archivo": "assets-goar-v2/hero/hero-textil-industrial-01.webp",
+  "alt": "Cuatro cuellos tejidos en azul marino, marfil, azul cielo y vino",
+  "tipo": "ilustrativa",
+  "posicion": "100% 50%"
+ },
+ "mesa-componentes": {
+  "archivo": "assets-goar-v2/hero/mesa-de-componentes.webp",
+  "alt": "Cuello, dos cintas y una pretina con franjas en azul cielo y marfil",
+  "tipo": "ilustrativa"
+ },
+ "portada-movil": {
+  "archivo": "assets-goar-v2/hero/hero-textil-industrial-01-movil.webp",
+  "alt": "Cuellos de punto tejido en vino, azul cielo, crudo y azul marino con franjas",
+  "tipo": "ilustrativa"
+ },
+ "hilos-y-cinta": {
+  "archivo": "assets-goar-v2/hero/hero-textil-industrial-02.webp",
+  "alt": "Conos de hilo crudo, azul marino y azul cielo junto a una cinta rayada y una pretina doblada",
+  "tipo": "ilustrativa"
+ },
+ "hilos-y-cinta-movil": {
+  "archivo": "assets-goar-v2/hero/hero-textil-industrial-02-movil.webp",
+  "alt": "Conos de hilo crudo, azul marino y azul cielo junto a una cinta rayada",
+  "tipo": "ilustrativa"
+ },
+ "prendas-componentes": {
+  "archivo": "assets-goar-v2/hero/prendas-y-componentes.webp",
+  "alt": "Dos polos doblados con un cuello, una cinta y unos puños de punto tejido",
+  "tipo": "ilustrativa"
+ },
+ "conos": {
+  "archivo": "assets-goar-v2/hero/conos-de-hilo.webp",
+  "alt": "Conos de hilo en azul marino, crudo, vino, gris y verde",
+  "tipo": "ilustrativa"
+ },
+ "macro-marino": {
+  "archivo": "assets-goar-v2/texturas/macro-punto-azul-marino.webp",
+  "alt": "Acercamiento a un tejido de punto azul marino",
+  "tipo": "ilustrativa"
+ },
+ "macro-blanco": {
+  "archivo": "assets-goar-v2/texturas/macro-punto-blanco.webp",
+  "alt": "Acercamiento a un tejido de punto blanco",
+  "tipo": "ilustrativa"
+ },
+ "texturas": {
+  "archivo": "assets-goar-v2/texturas/coleccion-de-texturas.webp",
+  "alt": "Cuatro muestras de tejido con distintas texturas",
+  "tipo": "ilustrativa"
+ }
+}

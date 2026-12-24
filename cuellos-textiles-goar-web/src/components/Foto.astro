@@ -1,0 +1,11 @@
+---
+import { Image } from 'astro:assets';
+import { imagen } from '@/lib/imagenes';
+interface Props { clave: string; sizes: string; anchos?: number[]; alt?: string; prioridad?: boolean; class?: string; estilo?: string }
+const { clave, sizes, anchos = [240, 360, 480, 660, 960, 1254], alt, prioridad = false, class: c, estilo } = Astro.props;
+const i = imagen(clave);
+const w = anchos.filter((a) => a <= i.src.width);
+if (!w.length) w.push(i.src.width);
+---
+<Image src={i.src} alt={alt ?? i.alt} widths={w} sizes={sizes} width={i.src.width} height={i.src.height} quality={78} class={c} style={[i.posicion && `object-position:${i.posicion}`, estilo].filter(Boolean).join(';') || undefined}
+  loading={prioridad ? 'eager' : 'lazy'} decoding={prioridad ? 'sync' : 'async'} fetchpriority={prioridad ? 'high' : undefined} />

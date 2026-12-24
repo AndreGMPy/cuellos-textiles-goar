@@ -1,0 +1,97 @@
+---
+import Base from '@/layouts/Base.astro';
+import Foto from '@/components/Foto.astro';
+import Icono from '@/components/Icono.astro';
+import Tarjeta from '@/components/Tarjeta.astro';
+import { aplicaciones, categorias, familias, productos, sectores } from '@/lib/datos';
+const n = (id: string, k: 'categorias' | 'aplicaciones') => productos.filter((p) => p[k].includes(id)).length;
+const nombres = (ids: string[], l: { id: string; nombre: string }[]) => ids.map((i) => l.find((x) => x.id === i)!.nombre).join(' ');
+const VISIBLES = 9;
+---
+<Base titulo="Catálogo de cuellos, cintas y pretinas tejidas | GOAR" descripcion="Catálogo de punto tejido por mayoreo: cuellos escolares, deportivos y con letras, cintas, pretinas, puños y polos. Precios base y cotización por WhatsApp." migas={[{ n: 'Inicio', u: '/' }, { n: 'Catálogo', u: '/catalogo/' }]}>
+  <header class="abre">
+    <div class="arte llena" aria-hidden="true"><Foto clave="mesa-componentes" alt="" sizes="(max-width: 860px) 100vw, 60vw" prioridad /></div>
+    <div class="marco"><div class="dice">
+      <h1>Catálogo</h1>
+      <p class="guia">Encuentra la pieza para tu prenda y agrégala a tu cotización. Si no la ves, mándanos una foto y revisamos si la podemos tejer.</p>
+      <a class="enlace" href="/catalogo-goar.pdf" download data-evento="descarga_catalogo" data-origen="catalogo">Descargar catálogo en PDF</a>
+    </div></div>
+  </header>
+  <div class="marco cat">
+    <div class="cuerpo">
+      <search class="filtros">
+        <form id="filtros" role="search" action="/catalogo/">
+          <div class="campo busca">
+            <label for="q">Buscar en el catálogo</label>
+            <div class="con-icono"><Icono n="buscar" /><input class="entrada" id="q" name="q" type="search" placeholder="Ej. cuello escolar" autocomplete="off" enterkeyhint="search" /></div>
+          </div>
+          <button class="boton linea abre-filtros" type="button" aria-expanded="false" aria-controls="opciones"><Icono n="filtro" /><span>Filtrar</span><span class="activos" data-activos hidden></span></button>
+          <div class="opciones" id="opciones">
+            <fieldset><legend class="rotulo">Tipo de producto</legend>
+              <label class="opcion"><input type="radio" name="categoria" value="" checked /><span>Todos</span><small>{productos.length}</small></label>
+              {categorias.map((c) => <label class="opcion"><input type="radio" name="categoria" value={c.id} /><span>{c.nombre}</span><small>{n(c.id, 'categorias')}</small></label>)}
+            </fieldset>
+            <fieldset><legend class="rotulo">¿Para qué prenda?</legend>
+              <label class="opcion"><input type="radio" name="uso" value="" checked /><span>Cualquiera</span></label>
+              {aplicaciones.map((c) => <label class="opcion"><input type="radio" name="uso" value={c.id} /><span>{c.nombre}</span><small>{n(c.id, 'aplicaciones')}</small></label>)}
+            </fieldset>
+            <button class="boton ver-resultados" type="button">Ver resultados</button>
+          </div>
+        </form>
+      </search>
+      <section aria-labelledby="res">
+        <div class="estado"><h2 id="res" class="solo-lector">Productos</h2><p role="status" data-conteo>{productos.length} productos</p><button class="texto-boton" type="button" data-limpiar hidden>Quitar filtros</button></div>
+        <ul class="rejilla" data-rejilla data-visibles={VISIBLES}>
+          {productos.map((p, i) => <li data-cat={p.categorias.join(' ')} data-uso={p.aplicaciones.join(' ')} data-indice={`${p.nombre} ${p.resumen} ${nombres(p.categorias, categorias)} ${nombres(p.aplicaciones, aplicaciones)} ${familias.find((f) => f.id === p.familia)!.nombre} ${p.buscar}`}><Tarjeta p={p} rapido prioridad={i < 2} /></li>)}
+        </ul>
+        <div class="vacio" data-vacio hidden>
+          <h3>No encontramos ese producto en el catálogo</h3>
+          <p>Prueba con otra palabra, como “cinta” o “escolar”, o mándanos una foto de lo que necesitas.</p>
+          <div class="acciones"><button class="boton" type="button" data-limpiar2>Ver todo el catálogo</button><a class="boton linea" data-pedir target="_blank" rel="noopener" data-evento="whatsapp" data-origen="sin_resultados"><Icono n="whatsapp" />Preguntar por WhatsApp</a></div>
+        </div>
+        <button class="boton linea mas" type="button" data-mas hidden></button>
+        <p class="nota-imagen">Imágenes ilustrativas. Precios base en pesos mexicanos, sujetos a confirmación.</p>
+      </section>
+    </div>
+    <nav class="lineas" aria-label="Líneas de producto"><h2>Ver por línea</h2><ul>{familias.map((f) => <li><a class="enlace" href={`/catalogo/${f.id}/`}>{f.titulo}</a></li>)}</ul></nav>
+    <nav class="lineas" aria-label="Tu tipo de negocio"><h2>Según tu negocio</h2><ul>{sectores.map((s) => <li><a class="enlace" href={`/para/${s.slug}/`}>{s.nombre}</a></li>)}</ul></nav>
+  </div>
+  <script>import '@/scripts/catalogo';</script>
+</Base>
+<style>
+  .cat { padding-block: clamp(28px, 4vw, 60px) var(--aire); }
+  .abre { position: relative; background: #e9e5e1; overflow: hidden; } .arte { position: absolute; inset: 0 0 0 42%; } .arte::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 34%; background: linear-gradient(90deg, #e9e5e1, rgb(233 229 225 / 0)); }
+  .abre .marco { position: relative; } .dice { display: grid; gap: 14px; justify-items: start; width: min(44%, 560px); padding-block: clamp(48px, 6vw, 96px); } .dice h1 { font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.8rem); line-height: 1; } .dice .guia { color: var(--tinta); }
+  .cuerpo { display: grid; grid-template-columns: 260px 1fr; gap: clamp(28px, 4.5vw, 80px); align-items: start; }
+  .con-icono { position: relative; } .con-icono :global(svg) { position: absolute; left: 13px; top: 13px; pointer-events: none; color: var(--gris); } .con-icono input { padding-left: 46px; }
+  .abre-filtros, .ver-resultados { display: none; }
+  .opciones { display: grid; gap: 28px; margin-top: 28px; }
+  .rotulo { margin-bottom: 8px; }
+  .opcion { position: relative; display: flex; align-items: baseline; gap: 10px; padding: 8px 0; min-height: 40px; cursor: pointer; line-height: 1.4; }
+  .opcion input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .opcion small { margin-left: auto; color: var(--gris); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+  .opcion span { border-bottom: 2px solid transparent; }
+  .opcion:hover span { border-color: var(--linea); }
+  .opcion input:checked + span { font-weight: 700; color: var(--marino); border-color: var(--oro); }
+  .opcion:has(input:focus-visible) { outline: 3px solid var(--oro-tinta); outline-offset: 1px; }
+  .estado { display: flex; justify-content: space-between; align-items: center; min-height: 44px; margin-bottom: 14px; color: var(--gris); }
+  .rejilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3.4vw, 52px) clamp(14px, 2vw, 32px); }
+  .mas { margin-top: 44px; }
+  .vacio { padding: clamp(28px, 5vw, 64px) 0; display: grid; gap: 14px; } .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+  .nota-imagen { margin-top: 32px; }
+  .lineas { margin-top: var(--aire); border-top: 1px solid var(--linea); padding-top: 36px; } .lineas h2 { font-size: 1.5rem; } .lineas ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); margin-top: 14px; } .lineas a { display: inline-block; padding-block: 9px; } .lineas + .lineas { margin-top: 36px; }
+  @media (max-width: 1100px) { .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 860px) {
+    .arte { position: relative; inset: auto; aspect-ratio: 5 / 2.6; } .arte::after { display: none; } .dice { width: auto; padding-block: 22px 26px; gap: 8px; }
+    .cuerpo { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    form { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; }
+    .abre-filtros { display: inline-flex; min-height: 50px; padding-inline: 14px; }
+    .activos { width: 9px; height: 9px; border-radius: 9px; background: var(--oro-tinta); }
+    .opciones { grid-column: 1 / -1; display: none; margin: 6px 0 12px; padding-block: 18px; border-block: 1px solid var(--linea); }
+    .opciones.abiertas { display: grid; }
+    .opciones fieldset { display: flex; flex-wrap: wrap; gap: 8px; } .opciones legend { margin-bottom: 10px; }
+    .opcion { min-height: 44px; padding: 9px 14px; border: 1.5px solid #8b94a1; border-radius: 3px; } .opcion small { display: none; } .opcion span, .opcion input:checked + span { border: 0; font-weight: 500; }
+    .opcion:has(input:checked) { background: var(--marino); border-color: var(--marino); } .opcion input:checked + span { color: var(--papel); }
+    .ver-resultados { display: inline-flex; } .mas { width: 100%; }
+  }
+</style>

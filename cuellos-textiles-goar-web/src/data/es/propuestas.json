@@ -1,0 +1,327 @@
+{
+ "_ayuda": "Productos que el taller todavía no confirma. No aparecen en el sitio ni se publican sus fotos. Para activar uno: cambia \"aprobada\" a true y, si ya hay precio, escribe el monto en \"precio\" y la unidad en \"unidad\". Vista para revisarlos: npm run dev y abrir /interno/propuestas/",
+ "lista": [
+  {
+   "aprobada": false,
+   "precio": null,
+   "unidad": "pieza",
+   "archivo": "assets-goar-v2/productos/cuellos/cuello-geometrico-jacquard.webp",
+   "pregunta": "¿Puede tejer dibujos de dos colores en un cuello? ¿De qué tamaño máximo?",
+   "slug": "cuello-geometrico",
+   "familia": "cuellos",
+   "categorias": [
+    "texturizados"
+   ],
+   "nombre": "Cuello con dibujo geométrico",
+   "resumen": "Con una greca tejida a dos colores.",
+   "descripcion": "Cuello de punto tejido con un dibujo geométrico que se repite a lo largo de la pieza.",
+   "aplicaciones": [
+    "polo",
+    "casual"
+   ],
+   "usos": [
+    "Polos",
+    "Prendas de marca propia"
+   ],
+   "personalizacion": [
+    "Colores del dibujo y del fondo",
+    "Medidas"
+   ],
+   "buscar": "",
+   "seo": {
+    "titulo": "Cuello con dibujo geométrico de punto tejido por mayoreo",
+    "descripcion": "Con una greca tejida a dos colores. Cotiza directo con el taller GOAR, en Moroleón, Guanajuato, desde 100 piezas."
+   }
+  },
+  {
+   "aprobada": false,
+   "precio": null,
+   "unidad": "pieza",
+   "archivo": "assets-goar-v2/productos/cintas/cinta-geometrica.webp",
+   "pregunta": "¿Puede tejer cintas con dibujo? ¿Se cobran por pieza o por metro?",
+   "slug": "cinta-geometrica",
+   "familia": "cintas",
+   "categorias": [
+    "cintas"
+   ],
+   "nombre": "Cinta con dibujo geométrico",
+   "resumen": "Con un motivo repetido a dos colores.",
+   "descripcion": "Cinta de punto tejido con un motivo geométrico continuo.",
+   "aplicaciones": [
+    "chamarra",
+    "casual"
+   ],
+   "usos": [
+    "Vivos y acabados",
+    "Chamarras"
+   ],
+   "personalizacion": [
+    "Colores",
+    "Ancho"
+   ],
+   "buscar": "",
+   "seo": {
+    "titulo": "Cinta con dibujo geométrico de punto tejido por mayoreo",
+    "descripcion": "Con un motivo repetido a dos colores. Cotiza directo con el taller GOAR, en Moroleón, Guanajuato, desde 100 piezas."
+   }
+  },
+  {
+   "aprobada": false,
+   "precio": null,
+   "unidad": "pieza",
+   "archivo": "assets-goar-v2/productos/pretinas/pretina-rayada.webp",
+   "pregunta": "¿Las pretinas pueden llevar franjas? ¿Cuestan lo mismo que las lisas?",
+   "slug": "pretina-rayada",
+   "familia": "pretinas-y-punos",
+   "categorias": [
+    "pretinas"
+   ],
+   "nombre": "Pretina rayada",
+   "resumen": "En canalé, con franjas de otro color.",
+   "descripcion": "Pretina de punto tejido en canalé con franjas a lo largo.",
+   "aplicaciones": [
+    "pants",
+    "chamarra",
+    "deportiva"
+   ],
+   "usos": [
+    "Cintura de pants",
+    "Bajo de chamarras"
+   ],
+   "personalizacion": [
+    "Colores",
+    "Número de franjas",
+    "Ancho y largo"
+   ],
+   "buscar": "",
+   "seo": {
+    "titulo": "Pretina rayada de punto tejido por mayoreo",
+    "descripcion": "En canalé, con franjas de otro color. Cotiza directo con el taller GOAR, en Moroleón, Guanajuato, desde 100 piezas."
+   }
+  },
+  {
+   "aprobada": false,
+   "precio": null,
+   "unidad": "pieza",
+   "archivo": "assets-goar-v2/productos/pretinas/conjunto-de-cuello-punos-y-pretina.webp",
+   "pregunta": "¿Vendería el juego completo? ¿A qué precio por juego?",
+   "slug": "conjunto-cuello-punos-pretina",
+   "familia": "pretinas-y-punos",
+   "categorias": [
+    "pretinas",
+    "punos"
+   ],
+   "nombre": "Conjunto de cuello, puños y pretina",
+   "resumen": "Las tres piezas con el mismo color y las mismas franjas.",
+   "descripcion": "Cuello, puños y pretina tejidos a juego para una misma prenda.",
+   "aplicaciones": [
+    "chamarra",
+    "deportiva"
+   ],
+   "usos": [
+    "Chamarras",
+    "Sudaderas"
+   ],
+   "personalizacion": [
+    "Colores",
+    "Franjas",
+    "Medidas de cada pieza"
+   ],
+   "buscar": "",
+   "seo": {
+    "titulo": "Conjunto de cuello, puños y pretina tejidos",
+    "descripcion": "Las tres piezas con el mismo color y las mismas franjas. Cotiza directo con el taller GOAR, en Moroleón, Guanajuato, desde 100 piezas."
+   }
+  },
+  {
+   "aprobada": false,
+   "precio": null,
+   "unidad": "pieza",
+   "archivo": "assets-goar-v2/productos/prendas/playera-azul-marino.webp",
+   "pregunta": "¿Fabrica la playera lisa de cuello redondo? ¿También en $145?",
+   "slug": "playera-tejida-azul-marino",
+   "familia": "prendas-de-punto",
+   "categorias": [
+    "prendas"
+   ],
+   "nombre": "Playera tejida azul marino",
+   "resumen": "Lisa, de cuello redondo.",
+   "descripcion": "Playera de punto tejido en un solo color, de cuello redondo.",
+   "aplicaciones": [
+    "casual"
+   ],
+   "usos": [
+    "Marca propia"
+   ],
+   "personalizacion": [
+    "Color",
+    "Tallas"
+   ],
+   "buscar": "",
+   "seo": {
+    "titulo": "Playera tejida azul marino por mayoreo",
+    "descripcion": "Lisa, de cuello redondo. Cotiza directo con el taller GOAR, en Moroleón, Guanajuato, desde 100 piezas."
+   }
+  },
+  {
+   "aprobada": false,
+   "precio": null,
+   "unidad": "pieza",
+   "archivo": "assets-goar-v2/productos/propuestas/sueter-con-textura.webp",
+   "pregunta": "¿Puede tejer suéteres con trenzas o relieve? ¿Desde cuántas piezas?",
+   "slug": "sueter-tejido",
+   "familia": "prendas-de-punto",
+   "categorias": [
+    "prendas"
+   ],
+   "nombre": "Suéter con textura",
+   "resumen": "Con trenzas y relieve.",
+   "descripcion": "Suéter de punto tejido con textura en relieve.",
+   "aplicaciones": [
+    "casual"
+   ],
+   "usos": [
+    "Marca propia",
+    "Uniformes de invierno"
+   ],
+   "personalizacion": [
+    "Color",
+    "Textura",
+    "Tallas"
+   ],
+   "buscar": "",
+   "seo": {
+    "titulo": "Suéteres con textura por mayoreo",
+    "descripcion": "Con trenzas y relieve. Cotiza directo con el taller GOAR, en Moroleón, Guanajuato, desde 100 piezas."
+   }
+  },
+  {
+   "aprobada": false,
+   "precio": null,
+   "unidad": "pieza",
+   "archivo": "assets-goar-v2/productos/propuestas/chaleco-tejido.webp",
+   "pregunta": "¿Fabrica chalecos escolares? ¿Qué tallas y a qué precio?",
+   "slug": "chaleco-tejido",
+   "familia": "prendas-de-punto",
+   "categorias": [
+    "prendas"
+   ],
+   "nombre": "Chaleco tejido",
+   "resumen": "De cuello en V, con orillas de otro color.",
+   "descripcion": "Chaleco de punto tejido con cuello en V y orillas contrastantes.",
+   "aplicaciones": [
+    "uniforme-escolar",
+    "casual"
+   ],
+   "usos": [
+    "Uniformes escolares",
+    "Marca propia"
+   ],
+   "personalizacion": [
+    "Colores",
+    "Tallas"
+   ],
+   "buscar": "",
+   "seo": {
+    "titulo": "Chalecos tejidos por mayoreo",
+    "descripcion": "De cuello en V, con orillas de otro color. Cotiza directo con el taller GOAR, en Moroleón, Guanajuato, desde 100 piezas."
+   }
+  },
+  {
+   "aprobada": false,
+   "precio": null,
+   "unidad": "pieza",
+   "archivo": "assets-goar-v2/productos/propuestas/bufanda-de-punto.webp",
+   "pregunta": "¿Fabrica bufandas? ¿Qué medidas maneja?",
+   "slug": "bufanda-tejida",
+   "familia": "prendas-de-punto",
+   "categorias": [
+    "prendas"
+   ],
+   "nombre": "Bufanda de punto",
+   "resumen": "En canalé, de un solo color.",
+   "descripcion": "Bufanda de punto tejido en canalé.",
+   "aplicaciones": [
+    "casual",
+    "uniforme-escolar"
+   ],
+   "usos": [
+    "Uniformes de invierno",
+    "Promocionales"
+   ],
+   "personalizacion": [
+    "Color",
+    "Largo y ancho"
+   ],
+   "buscar": "",
+   "seo": {
+    "titulo": "Bufandas de punto por mayoreo",
+    "descripcion": "En canalé, de un solo color. Cotiza directo con el taller GOAR, en Moroleón, Guanajuato, desde 100 piezas."
+   }
+  },
+  {
+   "aprobada": false,
+   "precio": null,
+   "unidad": "pieza",
+   "archivo": "assets-goar-v2/productos/propuestas/panel-jacquard.webp",
+   "pregunta": "¿Puede tejer paneles con dibujo? ¿Cuál es el ancho máximo?",
+   "slug": "panel-jacquard",
+   "familia": "prendas-de-punto",
+   "categorias": [
+    "prendas"
+   ],
+   "nombre": "Panel con dibujo tejido",
+   "resumen": "Tela tejida a dos colores, para cortar o decorar.",
+   "descripcion": "Panel de punto tejido con un dibujo repetido a dos colores.",
+   "aplicaciones": [
+    "casual"
+   ],
+   "usos": [
+    "Prendas de marca propia",
+    "Decoración"
+   ],
+   "personalizacion": [
+    "Dibujo",
+    "Colores",
+    "Medidas"
+   ],
+   "buscar": "",
+   "seo": {
+    "titulo": "Paneles con dibujo tejido por mayoreo",
+    "descripcion": "Tela tejida a dos colores, para cortar o decorar. Cotiza directo con el taller GOAR, en Moroleón, Guanajuato, desde 100 piezas."
+   }
+  },
+  {
+   "aprobada": false,
+   "precio": null,
+   "unidad": "pieza",
+   "archivo": "assets-goar-v2/productos/propuestas/muestrario-de-puntadas.webp",
+   "pregunta": "De las seis puntadas de la foto, ¿cuáles puede tejer?",
+   "slug": "texturas-especiales",
+   "familia": "cuellos",
+   "categorias": [
+    "texturizados"
+   ],
+   "nombre": "Texturas especiales",
+   "resumen": "Canalé, trenza, arroz y otras puntadas.",
+   "descripcion": "Piezas de punto tejido con la textura que elijas del muestrario.",
+   "aplicaciones": [
+    "casual",
+    "polo"
+   ],
+   "usos": [
+    "Cuellos y acabados de marca propia"
+   ],
+   "personalizacion": [
+    "Tipo de puntada",
+    "Color",
+    "Medidas"
+   ],
+   "buscar": "",
+   "seo": {
+    "titulo": "Texturas especiales en punto tejido",
+    "descripcion": "Canalé, trenza, arroz y otras puntadas. Cotiza directo con el taller GOAR, en Moroleón, Guanajuato, desde 100 piezas."
+   }
+  }
+ ]
+}

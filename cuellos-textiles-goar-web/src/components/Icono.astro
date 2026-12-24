@@ -1,0 +1,17 @@
+---
+const T: Record<string, string> = {
+  whatsapp: '<path d="M4 20l1.2-4A8.2 8.2 0 1 1 8.300 19z"/><path d="M9 8.300c-.3 3.200 3.500 7 6.700 6.700l.6-1.900-2.300-1.100-1 1c-1.200-.6-1.900-1.300-2.500-2.500l1-1L10.400 7.200z"/>',
+  menu: '<path d="M3 7h18M3 12h18M3 17h18"/>', cerrar: '<path d="M5 5l14 14M19 5L5 19"/>',
+  catalogo: '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+  disena: '<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+  lista: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',
+  descargar: '<path d="M12 4v11M7 11l5 5 5-5M4 20h16"/>', mapa: '<path d="M12 21c4-5 7-8 7-11a7 7 0 1 0-14 0c0 3 3 6 7 11z"/><circle cx="12" cy="10" r="2.500"/>',
+  buscar: '<circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/>', filtro: '<path d="M4 7h16M7 12h10M10 17h4"/>',
+  ampliar: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', izq: '<path d="M15 5l-7 7 7 7"/>', der: '<path d="M9 5l7 7-7 7"/>',
+  compartir: '<path d="M12 15V4M8 8l4-4 4 4M5 12v8h14v-8"/>', reiniciar: '<path d="M5 12a7 7 0 1 0 2.500-5.400M4 4v5h5"/>',
+  deshacer: '<path d="M9 6L4 11l5 5M4 11h10a6 6 0 0 1 6 6v2"/>', inicio: '<path d="M4 11l8-7 8 7v9h-6v-6h-4v6H4z"/>',
+  mas: '<path d="M12 5v14M5 12h14"/>', menos: '<path d="M5 12h14"/>', borrar: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>', guardar: '<path d="M6 3h12v18l-6-4-6 4z"/>', copiar: '<path d="M8 8h12v12H8zM4 16V4h12"/>',
+};
+const { n } = Astro.props;
+---
+<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false" set:html={T[n]} />

@@ -1,0 +1,32 @@
+---
+import Base from '@/layouts/Base.astro';
+import Tarjeta from '@/components/Tarjeta.astro';
+import Foto from '@/components/Foto.astro';
+import { familias, productos } from '@/lib/datos';
+export const getStaticPaths = () => familias.map((f) => ({ params: { familia: f.id }, props: { f } }));
+const { f } = Astro.props;
+const lista = productos.filter((p) => p.familia === f.id);
+const estudio = ['cuellos', 'cintas', 'pretinas-y-punos'].includes(f.id);
+---
+<Base titulo={`${f.seoTitulo} | GOAR`} descripcion={f.seoDescripcion} migas={[{ n: 'Inicio', u: '/' }, { n: 'Catálogo', u: '/catalogo/' }, { n: f.nombre, u: `/catalogo/${f.id}/` }]}>
+  <div class="marco">
+    <nav class="migas" aria-label="Ruta"><a href="/catalogo/">Catálogo</a><span aria-hidden="true">/</span><span aria-current="page">{f.nombre}</span></nav>
+    <header>
+      <div><h1>{f.titulo}</h1><p class="guia">{f.intro}</p>
+        <div class="acciones"><a class="boton" href="/cotizacion/" data-evento="cotizar" data-origen={f.id}>Cotizar mi pedido</a>{estudio && <a class="boton linea" href="/estudio-de-diseno/">Diseñar el mío</a>}</div></div>
+      <div class="portada llena"><Foto clave={f.imagen} alt="" sizes="(max-width: 860px) 92vw, 42vw" prioridad /></div>
+    </header>
+    <h2 class="solo-lector">Modelos</h2>
+    <ul>{lista.map((p) => <li><Tarjeta p={p} rapido /></li>)}</ul>
+    <p class="nota-imagen">Imágenes ilustrativas. Precios base en pesos mexicanos, sujetos a confirmación según diseño, material, medidas y cantidad.</p>
+  </div>
+</Base>
+<style>
+  .marco { padding-block: 20px var(--aire); }
+  header { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 5vw, 88px); align-items: center; margin-block: 12px clamp(40px, 6vw, 88px); }
+  .guia { margin-top: 18px; } .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .portada { background: var(--foto); align-self: stretch; min-height: clamp(320px, 34vw, 520px); margin-right: calc(var(--sangra) * -1); }
+  ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(150px, 22%), 1fr)); gap: clamp(28px, 3.4vw, 52px) clamp(14px, 2vw, 32px); }
+  .nota-imagen { margin-top: 40px; }
+  @media (max-width: 860px) { .acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .acciones :global(.boton) { padding-inline: 0.5em; } header { grid-template-columns: 1fr; } .portada { min-height: 0; aspect-ratio: 4 / 3; margin-inline: calc(var(--margen) * -1); } ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

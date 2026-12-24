@@ -1,0 +1,22 @@
+{
+  "disenos": [
+    { "id": "escolar-clasico", "nombre": "Escolar clásico", "d": { "pieza": "cuello", "base": "#16243f", "secundarios": ["#f3f1ec"], "patron": "franjas", "franjas": 2, "grosor": 2 } },
+    { "id": "escolar-blanco", "nombre": "Escolar blanco", "d": { "pieza": "cuello", "base": "#f3f1ec", "secundarios": ["#16243f"], "patron": "franjas", "franjas": 2, "grosor": 1 } },
+    { "id": "deportivo-tres-colores", "nombre": "Deportivo tres colores", "d": { "pieza": "cuello", "base": "#2450a6", "secundarios": ["#f3f1ec", "#c9973a"], "patron": "franjas", "franjas": 3, "grosor": 2 } },
+    { "id": "con-iniciales", "nombre": "Con iniciales", "d": { "pieza": "cuello", "base": "#6c1d2d", "secundarios": ["#f3f1ec"], "patron": "liso", "letras": "AB", "colorLetras": "#f3f1ec", "lado": "derecha" } },
+    { "id": "rombos-arena", "nombre": "Rombos en arena", "d": { "pieza": "cuello", "base": "#d8c4a4", "secundarios": ["#6d4c36"], "patron": "liso", "textura": "rombos" } },
+    { "id": "lateral-para-pants", "nombre": "Lateral para pants", "d": { "pieza": "cinta", "base": "#1d1d20", "secundarios": ["#f3f1ec"], "patron": "franjas", "franjas": 2, "grosor": 3, "distribucion": "repartidas" } },
+    { "id": "cinta-tricolor", "nombre": "Cinta de tres colores", "d": { "pieza": "cinta", "base": "#1d4a38", "secundarios": ["#f3f1ec", "#b81f2d"], "patron": "franjas", "franjas": 2, "grosor": 5, "distribucion": "centro" } },
+    { "id": "pretina-canale", "nombre": "Pretina en canalé", "d": { "pieza": "pretina", "base": "#16243f", "secundarios": ["#f3f1ec"], "patron": "liso", "textura": "canale" } }
+  ],
+  "combinaciones": [
+    { "nombre": "Marino y blanco", "base": "#16243f", "secundarios": ["#f3f1ec"] },
+    { "nombre": "Vino y arena", "base": "#6c1d2d", "secundarios": ["#d8c4a4"] },
+    { "nombre": "Verde botella y blanco", "base": "#1d4a38", "secundarios": ["#f3f1ec"] },
+    { "nombre": "Azul rey, blanco y mostaza", "base": "#2450a6", "secundarios": ["#f3f1ec", "#c9973a"] },
+    { "nombre": "Negro y gris jaspe", "base": "#1d1d20", "secundarios": ["#a3a5a8"] },
+    { "nombre": "Blanco, marino y rojo", "base": "#f3f1ec", "secundarios": ["#16243f", "#b81f2d"] },
+    { "nombre": "Cielo y marino", "base": "#9dbfe0", "secundarios": ["#16243f"] },
+    { "nombre": "Arena y café", "base": "#d8c4a4", "secundarios": ["#6d4c36"] }
+  ]
+}

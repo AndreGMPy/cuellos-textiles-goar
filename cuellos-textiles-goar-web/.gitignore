@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+.env*
+!.env.example
+pruebas/resultados/
+# PNG de trabajo de Codex (unos 130 MB): el sitio sólo usa los WebP.
+assets-goar-v2/originales/
+assets-goar-v2/previews/

@@ -1,0 +1,180 @@
+---
+import '@/styles/base.css';
+import { Image, getImage } from 'astro:assets';
+import Icono from '@/components/Icono.astro';
+import goar from '@/assets/marca/goar.png';
+import ingenix from '@/assets/marca/ingenix-hub-logo.png';
+import banda from '@/assets/texturas/banda-goar.webp';
+import { familias, negocio, sectores } from '@/lib/datos';
+interface Props { titulo: string; descripcion: string; imagen?: string; noindex?: boolean; datos?: object[]; migas?: { n: string; u: string }[]; sinBarra?: boolean }
+const { titulo, descripcion, imagen = '/compartir.jpg', noindex = false, datos = [], migas } = Astro.props;
+const canonica = new URL(Astro.url.pathname, Astro.site).href;
+const abs = (u: string) => new URL(u, Astro.site).href;
+const ld = [...datos];
+if (migas) ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: migas.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.n, item: abs(m.u) })) });
+const ruta = Astro.url.pathname;
+const nav = [{ n: 'Catálogo', u: '/catalogo/' }, { n: 'Diseña el tuyo', u: '/estudio-de-diseno/' }, { n: 'Precios', u: '/#precios' }, { n: 'El taller', u: '/taller/' }];
+const wa = `https://wa.me/${negocio.telefono.whatsapp}?text=${encodeURIComponent('Hola, don Rigoberto. Vi la página de GOAR y quiero pedir informes.')}`;
+const d = negocio.direccion;
+const b = await getImage({ src: banda, format: 'webp', quality: 72 });
+---
+<!doctype html>
+<html lang="es-MX" style={`--banda: url(${b.src})`}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonica} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={negocio.nombre} />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={abs(imagen)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0f1f38" />
+    <link rel="icon" href="/icono.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {ld.map((x) => <script is:inline type="application/ld+json" set:html={JSON.stringify(x).replace(/</g, '\\u003c')} />)}
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header class="cabecera">
+      <div class="marco fila">
+        <a class="marca" href="/" aria-label="Cuellos y Textiles GOAR, ir al inicio">
+          <Image src={goar} alt="" width={56} densities={[1, 2, 3]} loading="eager" />
+          <span>Cuellos y Textiles <b>GOAR</b></span>
+        </a>
+        <nav class="principal" aria-label="Principal">
+          {nav.map((x) => <a href={x.u} aria-current={ruta.startsWith(x.u) ? 'page' : undefined}>{x.n}</a>)}
+        </nav>
+        <a class="boton cotiza" href="/cotizacion/">Mi cotización <span class="cuenta" data-cuenta hidden></span></a>
+        <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu"><Icono n="menu" /><span>Menú</span></button>
+      </div>
+    </header>
+    <dialog class="menu sobre-marino" id="menu" aria-label="Menú">
+      <div class="marco">
+        <button class="cierra-menu" type="button"><Icono n="cerrar" /><span>Cerrar</span></button>
+        <nav aria-label="Menú móvil">
+          <a href="/">Inicio</a>
+          {nav.map((x) => <a href={x.u} aria-current={ruta.startsWith(x.u) ? 'page' : undefined}>{x.n}</a>)}
+          <a href="/cotizacion/">Mi cotización</a>
+        </nav>
+        <ul class="familias">{familias.map((f) => <li><a href={`/catalogo/${f.id}/`}>{f.nombre}</a></li>)}</ul>
+        <a class="boton" href={wa} target="_blank" rel="noopener" data-evento="whatsapp" data-origen="menu"><Icono n="whatsapp" />Escribir por WhatsApp</a>
+        <p class="guia">{d.calle}, {d.ciudad}, {d.estado}</p>
+      </div>
+    </dialog>
+
+    <main id="contenido" tabindex="-1"><slot /></main>
+
+    <footer class="pie">
+      <div class="marco">
+        <div class="columnas">
+          <div class="quien">
+            <Image src={goar} alt="Logo de Cuellos y Textiles GOAR" width={132} densities={[1, 2]} />
+            <p>Taller de punto tejido en Moroleón, Guanajuato. Venta por mayoreo desde {negocio.pedidoMinimo} piezas.</p>
+          </div>
+          <div>
+            <h2>Contacto</h2>
+            <ul>
+              <li><a href={wa} target="_blank" rel="noopener" data-evento="whatsapp" data-origen="pie">WhatsApp {negocio.telefono.visible}</a></li>
+              <li><a href={`tel:${negocio.telefono.internacional}`} data-evento="llamada">Llamar al {negocio.telefono.visible}</a></li>
+              <li><a href={`mailto:${negocio.correo}`} data-evento="correo">{negocio.correo}</a></li>
+              <li><a href={negocio.facebook} target="_blank" rel="noopener" data-evento="facebook">Facebook de GOAR</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Productos</h2>
+            <ul>
+              {familias.map((f) => <li><a href={`/catalogo/${f.id}/`}>{f.nombre}</a></li>)}
+              <li><a href="/catalogo-goar.pdf" download data-evento="descarga_catalogo" data-origen="pie">Descargar catálogo en PDF</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Para tu negocio</h2>
+            <ul>{sectores.map((s) => <li><a href={`/para/${s.slug}/`}>{s.nombre}</a></li>)}</ul>
+          </div>
+          <div>
+            <h2>Taller</h2>
+            <address>{d.calle}<br />{d.ciudad}, {d.estado}<br />C.P. {d.cp}</address>
+            <p class="dueno">{negocio.propietario}, propietario</p>
+            <a class="mapa" href={negocio.mapa} target="_blank" rel="noopener" data-evento="mapa">Abrir en Google Maps</a>
+          </div>
+        </div>
+        <div class="firma">
+          <p>DESIGNED &amp; DEVELOPED BY</p>
+          <a href="https://ingenixhub.com" target="_blank" rel="noopener"><Image src={ingenix} alt="Ingenix Hub" width={208} densities={[1, 2]} /></a>
+        </div>
+        <p class="derechos">© {new Date().getFullYear()} {negocio.nombre}</p>
+      </div>
+    </footer>
+
+    <nav class="barra-movil" aria-label="Accesos rápidos">
+      <a href="/" aria-current={ruta === '/' ? 'page' : undefined}><Icono n="inicio" />Inicio</a>
+      <a href="/catalogo/" aria-current={ruta.startsWith('/catalogo/') ? 'page' : undefined}><Icono n="catalogo" />Catálogo</a>
+      <a href="/estudio-de-diseno/" aria-current={ruta.startsWith('/estudio') ? 'page' : undefined}><Icono n="disena" />Diseñar</a>
+      <a href="/cotizacion/" aria-current={ruta.startsWith('/cotizacion') ? 'page' : undefined}><Icono n="lista" />Cotizar<span class="cuenta" data-cuenta hidden></span></a>
+      <a href={wa} target="_blank" rel="noopener" data-evento="whatsapp" data-origen="barra"><Icono n="whatsapp" />WhatsApp</a>
+    </nav>
+    <div class="aviso-flotante" data-visible="no" role="status" aria-live="polite"><span data-aviso-texto></span><span data-aviso-accion></span></div>
+    <script>import '@/scripts/base';</script>
+  </body>
+</html>
+<style>
+  .cabecera { position: sticky; top: 0; z-index: 40; background: var(--papel); border-bottom: 1px solid var(--linea); }
+  .fila { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 40px); min-height: 80px; }
+  .marca { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; line-height: 1.15; min-height: 48px; }
+  .marca img { width: 56px; }
+  .marca span { font-size: 0.9688rem; max-width: 9em; }
+  .marca b { font: 700 1.05em var(--display); }
+  .principal { display: flex; gap: clamp(14px, 2.2vw, 36px); }
+  .principal a { text-decoration: none; font-weight: 500; padding: 12px 0; border-bottom: 2px solid transparent; }
+  .principal a:hover, .principal a[aria-current] { border-color: var(--oro); }
+  .cuenta { display: inline-grid; place-items: center; min-width: 1.6em; height: 1.6em; padding-inline: 0.4em; background: var(--oro); color: var(--marino); border-radius: 99px; font-size: 0.875rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .abre-menu, .cierra-menu { display: none; align-items: center; gap: 8px; min-height: 48px; padding: 0 0 0 12px; border: 0; background: none; font-weight: 600; }
+  .menu { border: 0; margin: 0; padding: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; overflow-y: auto; }
+  .menu::backdrop { background: var(--marino); }
+  .menu .marco { min-height: 100%; display: flex; flex-direction: column; gap: 24px; padding-block: 12px 32px; }
+  .cierra-menu { display: flex; align-self: flex-end; color: inherit; }
+  .menu nav { display: grid; }
+  .menu nav a { font: 600 1.75rem/1.2 var(--display); text-decoration: none; padding: 11px 0; }
+  .menu nav a[aria-current] { color: var(--oro); }
+  .familias { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #33486a; padding-top: 14px; }
+  .familias a { display: block; padding: 10px 0; color: var(--niebla); text-decoration: none; }
+  .menu .boton { margin-top: auto; }
+  @media (prefers-reduced-motion: no-preference) { .menu[open] { animation: baja 0.4s var(--sale); } @keyframes baja { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } } }
+  main:focus { outline: none; }
+
+  .pie { background: var(--lienzo); padding-block: clamp(56px, 7vw, 96px) calc(28px + var(--barra) + env(safe-area-inset-bottom)); }
+  .columnas { display: grid; grid-template-columns: 1.35fr 1.2fr 1fr 1.2fr 1fr; gap: 40px clamp(20px, 3vw, 56px); }
+  .quien p { margin-top: 18px; max-width: 30ch; }
+  .pie h2 { font-size: 1.125rem; margin-bottom: 10px; letter-spacing: 0; }
+  .pie li a, .mapa { display: inline-block; padding: 7px 0; text-decoration-color: transparent; }
+  .pie li a:hover { text-decoration-color: var(--oro); }
+  .mapa { text-decoration-color: var(--oro); text-decoration-thickness: 2px; font-weight: 600; }
+  address { font-style: normal; } .dueno { margin-top: 10px; }
+  .firma { display: grid; justify-items: center; gap: 14px; margin-top: clamp(56px, 7vw, 88px); padding-top: 40px; border-top: 1px solid var(--linea); text-align: center; }
+  .firma p { font-size: 0.75rem; letter-spacing: 0.16em; margin-right: -0.16em; font-weight: 500; color: var(--gris); max-width: none; }
+  .firma a { display: block; padding: 6px; }
+  .firma img { width: 208px; }
+  .derechos { text-align: center; max-width: none; margin-top: 32px; font-size: 0.9375rem; color: var(--gris); }
+
+  .barra-movil { display: none; }
+  @media (max-width: 1180px) { .columnas { grid-template-columns: repeat(4, auto); } .quien { grid-column: 1 / -1; } }
+  @media (max-width: 1040px) { .marca span { display: none; } }
+  @media (max-width: 860px) {
+    .principal, .cotiza { display: none; }
+    .fila { min-height: 64px; } .marca img { width: 46px; } .marca span { display: block; }
+    .abre-menu { display: flex; }
+    .columnas { grid-template-columns: 1fr 1fr; } .quien { grid-column: 1 / -1; }
+    .barra-movil { position: fixed; z-index: 45; inset: auto 0 0; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--papel); border-top: 1px solid var(--linea); padding-bottom: env(safe-area-inset-bottom); }
+    .barra-movil a { position: relative; display: grid; justify-items: center; align-content: center; gap: 3px; height: 64px; font-size: clamp(0.6875rem, 0.55rem + 0.7vw, 0.8125rem); font-weight: 600; text-decoration: none; }
+    .barra-movil a[aria-current] { box-shadow: inset 0 3px var(--marino); }
+    .barra-movil .cuenta { position: absolute; top: 5px; left: calc(50% + 6px); font-size: 0.75rem; }
+  }
+  @media (max-width: 480px) { .columnas { gap: 32px 18px; } .columnas :global(a) { overflow-wrap: anywhere; } }
+</style>

@@ -1,0 +1,170 @@
+---
+import Base from '@/layouts/Base.astro';
+import Icono from '@/components/Icono.astro';
+import { COLORES, DISENO_INICIAL, DISTRIBUCIONES, LADOS, LIMITES, PATRONES, TEXTURAS, describir } from '@/lib/punto/diseno';
+import { negocio } from '@/lib/datos';
+import estudio from '@/data/es/estudio.json';
+const piezas = [['cuello', 'Cuello'], ['cinta', 'Cinta'], ['pretina', 'Pretina']];
+const pasos = [['modelo', 'Modelo'], ['tejido', 'Tejido'], ['color', 'Color'], ['letras', 'Letras'], ['pedido', 'Pedido']];
+---
+<Base titulo="Diseña tu cuello, cinta o pretina tejida | GOAR Design Studio" descripcion="Elige colores, franjas, texturas y letras, y mira tu cuello, cinta o pretina de punto tejido al instante. Descarga la imagen y pide tu cotización." migas={[{ n: 'Inicio', u: '/' }, { n: 'GOAR Design Studio', u: '/estudio-de-diseno/' }]}>
+  <div class="taller-digital">
+    <header class="marco"><h1>GOAR Design Studio</h1><p>Arma tu cuello, cinta o pretina y mira cómo se vería tejida.</p></header>
+    <div class="editando marco" data-editando hidden><p data-editando-texto></p><a class="enlace" href="/cotizacion/" data-volver hidden>Volver sin cambios</a><button type="button" class="texto-boton" data-dejar hidden>Dejar de editar</button></div>
+
+    <div class="mesa">
+      <div class="escena">
+        <div class="tela" data-tela tabindex="0" role="group" aria-label="Vista del diseño. Usa más y menos para acercar, y las flechas para moverte.">
+          <canvas id="lienzo" width="800" height="600" role="img" aria-describedby="resumen"></canvas>
+        </div>
+        <div class="controles-vista">
+          <div class="cambia-vista" role="group" aria-label="Vista">
+            <button type="button" data-vista="puesto" aria-pressed="true">En forma</button><button type="button" data-vista="extendido" aria-pressed="false">Extendida</button>
+          </div>
+          <div class="zoom" role="group" aria-label="Acercamiento">
+            <button type="button" data-zoom="-1" aria-label="Alejar"><Icono n="menos" /></button><output data-zoom-valor aria-live="polite">100%</output><button type="button" data-zoom="1" aria-label="Acercar"><Icono n="mas" /></button>
+          </div>
+          <button type="button" class="deshacer" data-deshacer disabled aria-label="Deshacer el último cambio"><Icono n="deshacer" /></button>
+        </div>
+      </div>
+
+      <form id="estudio" novalidate>
+        <div class="pasos" role="tablist" aria-label="Partes del diseño">
+          {pasos.map(([id, n], i) => <button type="button" role="tab" id={`t-${id}`} aria-controls={`p-${id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={id}>{n}</button>)}
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-modelo" aria-labelledby="t-modelo">
+          <fieldset class="campo"><legend>¿Qué quieres diseñar?</legend>
+            <div class="segmentos tres">{piezas.map(([v, n]) => <label><input type="radio" name="pieza" value={v} /><span>{n}</span></label>)}</div>
+          </fieldset>
+          <div class="campo"><h2 class="rotulo">O empieza con uno de éstos</h2>
+            <ul class="partida">{estudio.disenos.map((x) => <li><button type="button" data-partida={JSON.stringify(x.d)}><img src={`/estudio-de-diseno/${x.id}.webp`} alt="" width="360" height="270" loading="lazy" decoding="async" /><span>{x.nombre}</span></button></li>)}</ul>
+          </div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-tejido" aria-labelledby="t-tejido" hidden>
+          <fieldset class="campo"><legend>Textura</legend>
+            <div class="segmentos tres">{TEXTURAS.map((p) => <label><input type="radio" name="textura" value={p.id} /><span>{p.nombre}</span></label>)}</div>
+          </fieldset>
+          <fieldset class="campo"><legend>Patrón</legend>
+            <div class="segmentos cinco">{PATRONES.map((p) => <label><input type="radio" name="patron" value={p.id} /><span>{p.nombre}</span></label>)}</div>
+          </fieldset>
+          <fieldset class="campo" data-solo-franjas><legend>¿Dónde van las franjas?</legend>
+            <div class="segmentos tres">{DISTRIBUCIONES.map((p) => <label><input type="radio" name="distribucion" value={p.id} /><span>{p.nombre}</span></label>)}</div>
+          </fieldset>
+          <div class="dos" data-solo-patron>
+            <div class="campo" data-solo-franjas><span class="rotulo" id="r-fr">Número de franjas</span><div class="paso" role="group" aria-labelledby="r-fr"><button type="button" data-paso="franjas" data-d="-1" aria-label="Una franja menos"><Icono n="menos" /></button><output data-out="franjas"></output><button type="button" data-paso="franjas" data-d="1" aria-label="Una franja más"><Icono n="mas" /></button></div></div>
+            <div class="campo"><span class="rotulo" id="r-gr" data-rotulo-grosor>Grosor</span><div class="paso" role="group" aria-labelledby="r-gr"><button type="button" data-paso="grosor" data-d="-1" aria-label="Más delgado"><Icono n="menos" /></button><output data-out="grosor"></output><button type="button" data-paso="grosor" data-d="1" aria-label="Más grueso"><Icono n="mas" /></button></div></div>
+          </div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-color" aria-labelledby="t-color" hidden>
+          <fieldset class="campo"><legend>Colores de tu diseño</legend>
+            <div class="partes" role="radiogroup" aria-label="Parte que quieres colorear" data-partes></div>
+            <div class="muestras" data-paleta>
+              {COLORES.map((c) => <label title={c.nombre}><input type="radio" name="color" value={c.hex} /><span style={`--c:${c.hex}`}></span><span class="solo-lector">{c.nombre}</span></label>)}
+              <label class="otro" title="Otro color"><input type="color" name="otro" value="#7a4fa0" aria-label="Elegir otro color" /><Icono n="mas" /></label>
+            </div>
+            <p class="ayuda" data-color-nombre></p>
+            <div class="fila-color"><button class="texto-boton" type="button" data-agrega-color>Agregar otro color</button><button class="texto-boton" type="button" data-quita-color>Quitar este color</button></div>
+          </fieldset>
+          <div class="campo"><h2 class="rotulo">Combinaciones que funcionan</h2>
+            <ul class="combos">{estudio.combinaciones.map((c) => <li><button type="button" data-combo={JSON.stringify(c)}><i aria-hidden="true">{[c.base, ...c.secundarios].map((h, k) => <b style={`background:${h};flex:${k ? 1 : 2}`}></b>)}</i><span>{c.nombre}</span></button></li>)}</ul>
+          </div>
+          <p class="menor">Los colores de pantalla son aproximados. El tono del hilo lo confirmas con el taller.</p>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-letras" aria-labelledby="t-letras" hidden>
+          <div class="campo"><label for="letras">Letras, iniciales o números</label><input class="entrada" id="letras" name="letras" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ej. GOAR" aria-describedby="letras-ayuda" /><p class="ayuda" id="letras-ayuda">Opcional. Hasta {LIMITES.letras} letras, números o los signos . - &amp;</p></div>
+          <fieldset class="campo" data-solo-letras-cuello hidden><legend>¿En qué parte del cuello?</legend>
+            <div class="segmentos cuatro">{LADOS.map((p) => <label><input type="radio" name="lado" value={p.id} /><span>{p.nombre}</span></label>)}</div>
+            <p class="ayuda" data-ayuda-lado></p>
+          </fieldset>
+          <button class="texto-boton izq" type="button" data-color-letras hidden>Cambiar el color de las letras</button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-pedido" aria-labelledby="t-pedido" hidden>
+          <div class="campo" data-campo-uso hidden><label for="uso">¿Para qué la necesitas?</label><select class="entrada" id="uso" name="uso"></select></div>
+          <div class="dos">
+            <div class="campo"><label for="cantidad">Cantidad</label><input class="entrada" id="cantidad" name="cantidad" inputmode="numeric" autocomplete="off" value={negocio.pedidoMinimo} aria-describedby="cantidad-fallo cantidad-ayuda" /></div>
+            <div class="campo"><label for="medidas">Medidas</label><input class="entrada" id="medidas" name="medidas" maxlength="120" placeholder="Ej. 40 × 8 cm" /></div>
+          </div>
+          <p class="fallo" id="cantidad-fallo" role="alert"></p>
+          <p class="menor" id="cantidad-ayuda">Pedido mínimo: {negocio.pedidoMinimo} piezas. Si no sabes las medidas, el taller te ayuda a definirlas.</p>
+          <div class="campo"><label for="notas">Notas para el taller</label><textarea class="entrada" id="notas" name="notas" maxlength="300" placeholder="Ej. es para polo de piqué, talla adulto"></textarea></div>
+        </div>
+
+        <div class="cierre-panel">
+          <p class="precio" data-precio></p>
+          <div class="avanza"><button class="boton linea" type="button" data-siguiente>Siguiente</button><button class="boton" type="submit" data-agregar>Agregar a mi cotización</button></div>
+        </div>
+      </form>
+    </div>
+
+    <div class="marco debajo">
+      <p class="resumen" id="resumen" aria-live="polite">{describir(DISENO_INICIAL).join('. ')}.</p>
+      <div class="herramientas">
+        <button type="button" class="texto-boton" data-guardar><Icono n="guardar" /><span data-guardar-texto>Guardar diseño</span></button>
+        <button type="button" class="texto-boton" data-guardar-nuevo hidden><Icono n="copiar" />Guardar como nuevo</button>
+        <button type="button" class="texto-boton" data-descargar><Icono n="descargar" />Descargar imagen</button>
+        <button type="button" class="texto-boton" data-compartir hidden><Icono n="compartir" />Compartir</button>
+        <button type="button" class="texto-boton" data-reiniciar><Icono n="reiniciar" />Empezar de nuevo</button>
+      </div>
+      <p class="menor aviso-ilustrativo">Es una referencia ilustrativa, no una muestra del producto. No todas las combinaciones se pueden tejer: el taller revisa tu diseño y te confirma si se puede fabricar, con qué ajustes y a qué precio.</p>
+    </div>
+
+    <section class="guardados marco" data-guardados hidden><h2>Tus diseños guardados</h2><p class="menor">Se quedan sólo en este navegador. Descarga la imagen si quieres conservarla.</p><ul></ul></section>
+    <template id="t-guardado"><li><button type="button" class="abre"><canvas width="320" height="240" aria-hidden="true"></canvas><span></span></button><div><button type="button" class="texto-boton edita">Editar</button><button type="button" class="texto-boton quita">Eliminar</button></div></li></template>
+  </div>
+  <script>import '@/scripts/estudio';</script>
+</Base>
+<style>
+  .taller-digital { background: var(--papel); padding-bottom: var(--aire); }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; padding-block: 20px 18px; } header h1 { font-size: clamp(1.55rem, 1.3rem + 1vw, 2.1rem); } header p { color: var(--gris); }
+  .editando { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding-block: 8px; background: var(--marino); color: var(--papel); font-weight: 600; } .editando .enlace, .editando button { color: inherit; padding-block: 9px; }
+
+  .mesa { display: grid; grid-template-columns: minmax(0, 1fr) clamp(390px, 33vw, 520px); height: clamp(560px, calc(100dvh - 160px), 900px); border-block: 1px solid var(--linea); }
+  .editando:not([hidden]) + .mesa { height: clamp(540px, calc(100dvh - 222px), 900px); }
+  .escena { position: relative; background: var(--foto); min-width: 0; min-height: 0; display: grid; }
+  .tela { overflow: hidden; min-height: 0; padding-bottom: 56px; cursor: zoom-in; touch-action: pan-y; } .tela:global(.cerca) { cursor: grab; touch-action: none; } .tela:global(.moviendo) { cursor: grabbing; } .tela:focus-visible { outline-offset: -4px; }
+  .tela canvas { width: 100%; height: 100%; transform-origin: 50% 50%; will-change: transform; user-select: none; }
+  .controles-vista { position: absolute; inset: auto 20px 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; pointer-events: none; } .controles-vista > * { pointer-events: auto; }
+  .cambia-vista, .zoom { display: flex; background: var(--papel); border: 1px solid #8b94a1; border-radius: 3px; } .cambia-vista button, .zoom button, .deshacer { min-height: 44px; min-width: 46px; padding: 0 16px; border: 0; background: none; font-weight: 600; font-size: 0.9688rem; display: grid; place-items: center; } .zoom button { padding: 0; } .zoom output { min-width: 3.6em; display: grid; place-items: center; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 0.9375rem; }
+  .cambia-vista button[aria-pressed='true'] { background: var(--marino); color: var(--papel); }
+  .deshacer { padding: 0; background: var(--papel); border: 1px solid #8b94a1; border-radius: 3px; } .controles-vista button:disabled { color: #69727f; cursor: not-allowed; } .controles-vista button:disabled :global(svg) { opacity: 0.45; }
+
+  form { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0; border-left: 1px solid var(--linea); }
+  .pasos { display: grid; grid-template-columns: repeat(5, auto); border-bottom: 1px solid var(--linea); background: var(--papel); } .pasos button { min-height: 58px; padding: 0 4px; border: 0; background: none; font-weight: 600; color: var(--gris); box-shadow: inset 0 0 0 var(--marino); transition: box-shadow 0.2s, color 0.2s; } .pasos button[aria-selected='true'] { color: var(--marino); box-shadow: inset 0 -4px var(--marino); } .pasos button:focus-visible { outline-offset: -4px; }
+  .panel { overflow-y: auto; padding: 26px clamp(20px, 2.2vw, 36px); display: grid; align-content: start; gap: 28px; scrollbar-width: thin; }
+  .rotulo { font-family: var(--texto); letter-spacing: 0; color: var(--tinta); }
+  .segmentos { display: grid; gap: 8px; margin-top: 8px; } .tres { grid-template-columns: repeat(3, 1fr); } .cuatro { grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); } .cinco { grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); }
+  .segmentos label { position: relative; } .segmentos input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; } .segmentos span { display: grid; place-items: center; text-align: center; min-height: 48px; padding: 4px; line-height: 1.2; border: 1.5px solid #8b94a1; border-radius: 3px; font-weight: 500; transition: background-color 0.15s, color 0.15s; } .segmentos input:checked + span { background: var(--marino); border-color: var(--marino); color: var(--papel); } .segmentos input:focus-visible + span { outline: 3px solid var(--oro-tinta); outline-offset: 3px; }
+  .partida { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 12px; margin-top: 10px; } .partida button { width: 100%; padding: 0; border: 0; background: none; text-align: left; font-weight: 500; font-size: 0.9688rem; line-height: 1.3; } .partida img { width: 100%; background: var(--foto); margin-bottom: 8px; outline: 0 solid var(--marino); transition: outline-width 0.15s; } .partida button:global([aria-pressed='true']) img { outline-width: 3px; } @media (hover: hover) { .partida button:hover span { text-decoration: underline; text-decoration-color: var(--oro); text-decoration-thickness: 2px; text-underline-offset: 0.2em; } }
+  .partes { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 4px; } .partes :global(button) { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0; background: none; border: 0; border-bottom: 3px solid transparent; font-weight: 500; } .partes :global(button[aria-checked='true']) { border-color: var(--marino); font-weight: 700; } .partes :global(i) { width: 20px; height: 20px; background: var(--c); border: 1.5px solid rgb(15 31 56 / 0.4); border-radius: 2px; }
+  .muestras { display: grid; grid-template-columns: repeat(auto-fill, 44px); gap: 12px; margin-top: 14px; }
+  .otro { display: grid !important; place-items: center; width: 44px; height: 44px; border: 1.5px dashed #6d7786; border-radius: 3px; } .otro input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; } .otro:has(input:focus-visible) { outline: 3px solid var(--oro-tinta); outline-offset: 3px; } .otro:global(.en-uso) { box-shadow: 0 0 0 3px var(--papel), 0 0 0 6px var(--marino); border-style: solid; background: var(--c); }
+  .fila-color { display: flex; gap: 24px; } .izq { justify-self: start; }
+  .combos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; margin-top: 10px; } .combos button { width: 100%; padding: 0; border: 0; background: none; text-align: left; font-size: 0.9375rem; line-height: 1.3; } .combos i { display: flex; flex-direction: column; height: 44px; margin-bottom: 6px; border: 1px solid rgb(15 31 56 / 0.25); border-radius: 3px; overflow: hidden; } .combos b { display: block; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: end; }
+  .paso { display: grid; grid-template-columns: 50px 1fr 50px; border: 1.5px solid #8b94a1; border-radius: 3px; } .paso button { min-height: 47px; display: grid; place-items: center; border: 0; background: none; } .paso button:disabled { opacity: 0.35; cursor: not-allowed; } .paso output { display: grid; place-items: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .cierre-panel { border-top: 1px solid var(--linea); padding: 16px clamp(20px, 2.2vw, 36px) 18px; display: grid; gap: 12px; background: var(--papel); } .precio { font-weight: 600; line-height: 1.35; } .avanza { display: grid; grid-template-columns: auto 1fr; gap: 10px; } .avanza .boton { padding-inline: 1.1em; } .avanza [data-siguiente][hidden] + .boton { grid-column: 1 / -1; }
+
+  .debajo { padding-top: 22px; } .resumen { max-width: none; font-size: 1.0625rem; } .aviso-ilustrativo { margin-top: 10px; max-width: 78ch; }
+  .herramientas { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 6px; } .herramientas button { display: inline-flex; align-items: center; gap: 8px; } .herramientas :global(svg) { width: 20px; }
+  .guardados { margin-top: clamp(48px, 6vw, 88px); } .guardados h2 { font-size: 1.75rem; } .guardados ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 28px 24px; margin-top: 20px; }
+  .guardados .abre { width: 100%; padding: 0; border: 0; background: none; text-align: left; font-size: 0.9375rem; line-height: 1.4; } .guardados canvas { width: 100%; background: var(--foto); margin-bottom: 10px; } .guardados li:global(.en-edicion) canvas { outline: 3px solid var(--marino); } .guardados li div { display: flex; gap: 20px; }
+
+  @media (max-width: 860px) {
+    header { padding-block: 14px 12px; } header p { display: none; }
+    /* La pieza y las pestañas se quedan a la vista mientras se eligen los controles. */
+    .mesa, .editando:not([hidden]) + .mesa { display: block; height: auto; border-bottom: 0; }
+    .escena { position: sticky; top: 64px; z-index: 5; height: clamp(210px, 37dvh, 340px); }
+    .controles-vista { inset: auto 10px 8px; gap: 6px; flex-wrap: nowrap; } .cambia-vista button { padding: 0 11px; font-size: 0.875rem; } .zoom output { display: none; } .zoom button, .deshacer { min-width: 44px; }
+    .tela { padding-bottom: 46px; }
+    form { display: block; border: 0; } .pasos { position: sticky; top: calc(64px + clamp(210px, 37dvh, 340px)); z-index: 5; } .pasos button { min-height: 52px; font-size: 0.9688rem; }
+    .panel { overflow: visible; padding: 22px var(--margen) 26px; min-height: 300px; } .cierre-panel { padding: 16px var(--margen) 20px; border-bottom: 1px solid var(--linea); }
+    .herramientas { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; } .herramientas button { font-size: 0.9688rem; text-align: left; }
+  }
+  @media (max-width: 860px) and (max-height: 520px) { .escena, .pasos { position: static; } .escena { height: 300px; } }
+  @media (max-width: 350px) { .avanza { grid-template-columns: 1fr; } .pasos button { font-size: 0.875rem; } .cambia-vista button { padding: 0 8px; font-size: 0.8125rem; } }
+</style>

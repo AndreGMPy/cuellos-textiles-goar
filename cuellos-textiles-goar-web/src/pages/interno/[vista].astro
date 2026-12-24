@@ -1,0 +1,20 @@
+---
+/** Hoja interna para revisar con el taller qué se puede fabricar. Sólo existe con `npm run dev`; nunca se publica. */
+import { dinero, familiaDe, propuestas } from '@/lib/datos';
+import '@/styles/base.css';
+export const getStaticPaths = () => (import.meta.env.DEV ? [{ params: { vista: 'propuestas' } }] : []);
+---
+<!doctype html>
+<html lang="es-MX"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex, nofollow" /><title>Propuestas por confirmar</title></head>
+<body><main class="marco">
+  <h1>¿Cuáles de éstos puede fabricar el taller?</h1>
+  <p class="guia">Hoja interna. Ninguna de estas piezas se ve en el sitio público hasta que se apruebe. Para activar una, abre <code>src/data/es/propuestas.json</code>, cambia <code>"aprobada"</code> a <code>true</code> y escribe el precio.</p>
+  <ul>{propuestas.map((p) => <li>
+    <img src={`/${p.archivo}`} alt={p.nombre} loading="lazy" />
+    <div><h2>{p.nombre}</h2><p class="estado" data-si={p.aprobada}>{p.aprobada ? `Aprobada${p.precio ? `, ${dinero(p.precio)} por ${p.unidad}` : ', precio a cotizar'}` : 'Pendiente de confirmar'}</p><p>{p.pregunta}</p><p class="menor">Aparecería en {familiaDe(p.familia).nombre}. Identificador: {p.slug}</p></div>
+  </li>)}</ul>
+</main></body></html>
+<style>
+  main { padding-block: 48px; } .guia { margin-top: 14px; } ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 36px; margin-top: 40px; }
+  li { display: grid; grid-template-columns: 170px 1fr; gap: 20px; align-items: start; } img { width: 100%; background: var(--foto); } h2 { font-size: 1.25rem; } .estado { font-weight: 600; color: var(--oro-tinta); margin-block: 4px 8px; } .estado[data-si='true'] { color: #1d6b43; }
+</style>

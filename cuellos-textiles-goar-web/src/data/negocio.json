@@ -1,0 +1,14 @@
+{
+  "nombre": "Cuellos y Textiles GOAR",
+  "nombreCorto": "GOAR",
+  "propietario": "Rigoberto Gordillo Alvarado",
+  "direccion": { "calle": "Jaime Nunó 512", "ciudad": "Moroleón", "estado": "Guanajuato", "cp": "38800", "pais": "México", "paisCodigo": "MX" },
+  "telefono": { "visible": "445 462 2803", "internacional": "+524454622803", "whatsapp": "524454622803" },
+  "correo": "rigoberto35@hotmail.com",
+  "facebook": "https://www.facebook.com/profile.php?id=61559144804001",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Jaime%20Nun%C3%B3%20512%2C%2038800%20Morole%C3%B3n%2C%20Guanajuato",
+  "sitio": "https://cuellos-textiles-goar.vercel.app",
+  "pedidoMinimo": 100,
+  "minimoAlcanceConfirmado": false,
+  "moneda": "MXN"
+}

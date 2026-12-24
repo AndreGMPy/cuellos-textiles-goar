@@ -1,0 +1,6 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "src/**/*", "scripts/**/*", "pruebas/**/*"],
+  "exclude": ["dist"],
+  "compilerOptions": { "allowImportingTsExtensions": true, "noEmit": true, "types": ["node"], "baseUrl": ".", "paths": { "@/*": ["src/*"] }, "ignoreDeprecations": "6.0" }
+}

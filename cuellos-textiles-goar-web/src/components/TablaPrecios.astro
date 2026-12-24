@@ -1,0 +1,25 @@
+---
+import { dinero, precios, productoDe, rutaProducto } from '@/lib/datos';
+---
+<table>
+  <caption class="solo-lector">Precios base en pesos mexicanos</caption>
+  <thead><tr><th scope="col">Producto</th><th scope="col">Unidad</th><th scope="col">Precio base</th></tr></thead>
+  <tbody>
+    {precios.map((p) => <tr>
+      <th scope="row"><a href={rutaProducto(productoDe(p.producto)!)}>{p.concepto}</a></th>
+      <td>{p.unidadConfirmada ? `Por ${p.unidad}` : 'Por confirmar'}</td>
+      <td class="monto">{dinero(p.monto)}</td>
+    </tr>)}
+  </tbody>
+</table>
+<style>
+  table { width: 100%; border-collapse: collapse; }
+  thead th { font-size: 0.9375rem; font-weight: 500; color: var(--gris); padding-bottom: 10px; }
+  th { text-align: left; } th:last-child, .monto { text-align: right; }
+  tbody tr { border-top: 1px solid var(--linea); }
+  tbody th { font-weight: 600; } td { color: var(--gris); }
+  tbody th a { display: block; padding: 14px 12px 14px 0; text-decoration-color: transparent; }
+  tbody tr:hover a { text-decoration-color: var(--oro); text-decoration-thickness: 2px; }
+  .monto { font: 600 1.375rem/1 var(--display); color: var(--marino); }
+  @media (max-width: 480px) { td:nth-child(2) { font-size: 0.875rem; line-height: 1.3; } .monto { font-size: 1.2rem; } }
+</style>

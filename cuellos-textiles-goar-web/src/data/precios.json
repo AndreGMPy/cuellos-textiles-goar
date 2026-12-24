@@ -1,0 +1,16 @@
+{
+  "_ayuda": "Único lugar para cambiar precios. unidad: 'pieza', 'metro', 'juego'… Con unidadConfirmada en false el sitio muestra el precio base pero NO calcula importes.",
+  "actualizado": "2026-12-24",
+  "lista": [
+    { "id": "cuello-liso-rayado", "concepto": "Cuello liso o rayado", "monto": 14, "unidad": "pieza", "unidadConfirmada": true, "producto": "cuello-liso" },
+    { "id": "cuello-letras", "concepto": "Cuello con letras", "monto": 15, "unidad": "pieza", "unidadConfirmada": true, "producto": "cuello-con-letras" },
+    { "id": "cuello-doble", "concepto": "Cuellos dobles", "monto": 10, "unidad": null, "unidadConfirmada": false, "producto": "cuello-doble" },
+    { "id": "cinta-lisa-rayada", "concepto": "Cinta lisa o rayada", "monto": 8, "unidad": null, "unidadConfirmada": false, "producto": "cinta-lisa-o-rayada" },
+    { "id": "cinta-chamarra", "concepto": "Cinta para chamarra", "monto": 10, "unidad": null, "unidadConfirmada": false, "producto": "cinta-para-chamarra" },
+    { "id": "cinta-pants", "concepto": "Cinta para pants", "monto": 11, "unidad": null, "unidadConfirmada": false, "producto": "cinta-para-pants" },
+    { "id": "pretina-330", "concepto": "Pretina doble hilo 3/30", "monto": 13, "unidad": null, "unidadConfirmada": false, "producto": "pretina-doble-hilo-3-30" },
+    { "id": "pretina-doble", "concepto": "Pretina doble", "monto": 20, "unidad": null, "unidadConfirmada": false, "producto": "pretina-doble" },
+    { "id": "punos-hombro", "concepto": "Puños y hombro", "monto": 25, "unidad": null, "unidadConfirmada": false, "producto": "punos-y-hombro" },
+    { "id": "prenda-punto", "concepto": "Playera de punto tejido", "monto": 145, "unidad": "pieza", "unidadConfirmada": true, "producto": "polo-tejida-blanca" }
+  ]
+}

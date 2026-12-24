@@ -1,0 +1,277 @@
+---
+import Base from '@/layouts/Base.astro';
+import { Image, getImage } from 'astro:assets';
+import Foto from '@/components/Foto.astro';
+import Icono from '@/components/Icono.astro';
+import TablaPrecios from '@/components/TablaPrecios.astro';
+import Tarjeta from '@/components/Tarjeta.astro';
+import fachada from '@/assets/taller/fachada-taller-goar.webp';
+import portadaPdf from '@/assets/catalogo/portada.webp';
+import { categorias, negocio, preguntas, proceso, precioCategoria, productoDe, productos, sectores } from '@/lib/datos';
+import { imagen } from '@/lib/imagenes';
+import { negocioLocal } from '@/lib/esquema';
+import estudio from '@/data/es/estudio.json';
+const d = negocio.direccion;
+const conjunto = async (clave: string, anchos: number[]) => (await Promise.all(anchos.map(async (width) => `${(await getImage({ src: imagen(clave).src, width, quality: 76, format: 'webp' })).src} ${width}w`))).join(', ');
+const [ancha, alta, hilosAncha, hilosAlta] = await Promise.all([conjunto('cuellos-en-abanico', [1100, 1500, 1900]), conjunto('portada-movil', [420, 640, 860, 999]), conjunto('hilos-y-cinta', [1100, 1500, 1900]), conjunto('hilos-y-cinta-movil', [420, 640, 860, 999])]);
+const probar = ['escolar-clasico', 'deportivo-tres-colores', 'con-iniciales', 'rombos-arena', 'lateral-para-pants', 'pretina-canale'].map((id) => estudio.disenos.find((x) => x.id === id)!);
+const destacados = ['cuello-escolar', 'cinta-para-pants', 'cuello-con-letras', 'polo-tejida-rayas-verticales'].map((s) => productoDe(s)!);
+const ventajas = [
+  ['Tratas con quien lo fabrica', `El taller lo dirige ${negocio.propietario}. Con él acuerdas el diseño, el precio y el envío.`],
+  ['A tu color y a tu medida', 'Escoges colores, franjas y medidas para que la pieza le quede a tu prenda, no al revés.'],
+  ['Todo en una sola cotización', 'Cuello, cinta y pretina en el mismo mensaje, con cantidades y precios base a la vista.'],
+  ['Sabes por dónde va tu pedido', 'Cuando sale del taller te damos la guía de rastreo de la paquetería.'],
+];
+---
+<Base
+  titulo="Fabricante de cuellos tejidos, cintas y pretinas | GOAR"
+  descripcion="Fabricante de cuellos tejidos, cintas y pretinas de punto en Moroleón, Guanajuato. Pedidos desde 100 piezas, con tus colores y medidas. Cotiza por WhatsApp."
+  datos={[negocioLocal]}
+>
+  <section class="heroe" id="hero">
+    <picture class="portada">
+      <source media="(max-width: 860px)" srcset={alta} sizes="100vw" width="999" height="1250" />
+      <img src={(await getImage({ src: imagen('cuellos-en-abanico').src, width: 1500, format: 'webp' })).src} srcset={ancha} sizes="100vw" width="1900" height="828" alt="Cuellos de punto tejido en azul marino con franjas, crudo, azul cielo y vino, uno sobre otro" fetchpriority="high" decoding="sync" />
+    </picture>
+    <div class="marco">
+      <div class="dice">
+        <h1>Cuellos, cintas y pretinas de punto tejido, por mayoreo</h1>
+        <p>Los fabricamos en Moroleón, Guanajuato, para talleres, uniformes y marcas de ropa. Con tus colores, tus franjas y tus medidas, desde {negocio.pedidoMinimo} piezas.</p>
+        <div class="acciones">
+          <a class="boton" href="/cotizacion/" data-evento="cotizar" data-origen="heroe">Cotizar mi pedido</a>
+          <a class="boton linea" href="/catalogo/">Ver catálogo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="banda teje" aria-hidden="true"></div>
+
+  <section class="seccion indice" id="Muestrario">
+    <div class="marco">
+      <div class="encabeza"><h2>¿Qué pieza necesitas?</h2><a class="enlace" href="/catalogo/">Ver los {productos.length} productos</a></div>
+      <ul data-indice>
+        {categorias.map((c, i) => (
+          <li class={i ? undefined : 'activa'}><a href={c.url}>
+            <span class="muestra llena"><Foto clave={c.imagen} alt="" sizes="(max-width: 860px) 66vw, 42vw" anchos={[240, 360, 480, 660, 960]} /></span>
+            <span class="nombre">{c.nombre}</span><span class="precio">{precioCategoria(c.id)}</span>
+          </a></li>
+        ))}
+      </ul>
+      <p class="nota-imagen">Las imágenes son ilustrativas. El color y el tejido final se confirman con el taller.</p>
+    </div>
+  </section>
+
+  <section class="acercamiento sobre-marino" aria-labelledby="t-cerca">
+    <div class="cuadro">
+      <div class="macro llena" aria-hidden="true"><Foto clave="macro-marino" alt="" sizes="100vw" anchos={[480, 760, 1114]} /></div>
+      <div class="pieza llena" aria-hidden="true"><Foto clave="suelto-escolar-marino" alt="" sizes="100vw" anchos={[480, 760, 1000]} /></div>
+      <div class="marco textos">
+        <h2 id="t-cerca">Lo que lleva tu prenda va en el tejido</h2>
+        <div class="pasos">
+          <div><h3>El color</h3><p>Lo escoges tú y lo buscamos a juego con tu tela.</p></div>
+          <div><h3>Las franjas</h3><p>Cuántas, qué tan anchas y a qué altura.</p></div>
+          <div><h3>Las letras</h3><p>Iniciales, las siglas de una escuela o el nombre de tu marca.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="estudio">
+    <div class="marco">
+      <div class="lienzo-inicio"><canvas data-inicio width="800" height="600" role="img" aria-label="Vista ilustrativa del diseño elegido, dibujada puntada por puntada"></canvas></div>
+      <div class="controles">
+        <h2>Míralo tejido antes de pedirlo</h2>
+        <p class="guia">En GOAR Design Studio cambias colores, franjas, texturas y letras, y te acercas hasta ver la puntada. Cuando te guste, lo agregas a tu cotización.</p>
+        <fieldset>
+          <legend class="rotulo">Empieza con uno de éstos</legend>
+          <div class="modelos">{probar.map((x, i) => <label><input type="radio" name="ini" value={JSON.stringify(x.d)} checked={i === 0} /><img src={`/estudio-de-diseno/${x.id}.webp`} alt="" width="360" height="270" loading="lazy" decoding="async" /><span>{x.nombre}</span></label>)}</div>
+        </fieldset>
+        <a class="boton" href="/estudio-de-diseno/" data-al-estudio>Cambiarlo a mi gusto</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion sectores" id="Quienes-somos">
+    <div class="marco">
+      <div class="encabeza"><h2>Para quién tejemos</h2><p class="guia">Le vendemos a negocios que producen ropa o surten a quien la produce.</p></div>
+      <ul>
+        {sectores.map((s, i) => (
+          <li class={`s${i}`}><a href={`/para/${s.slug}/`}>
+            <span class="muestra llena"><Foto clave={s.imagen} alt="" sizes={i === 0 ? '(max-width: 860px) 100vw, 58vw' : '(max-width: 860px) 40vw, 32vw'} /></span>
+            <span class="txt"><h3>{s.nombre}</h3><span class="que">{s.texto}</span></span>
+          </a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="precios" id="precios">
+    <div class="marco">
+      <div class="encabeza"><h2>Productos destacados</h2><a class="enlace" href="/catalogo/">Ir al catálogo</a></div>
+      <ul class="destacados">{destacados.map((p) => <li><Tarjeta p={p} rapido sizes="(max-width: 860px) 46vw, 23vw" /></li>)}</ul>
+      <div class="lista">
+        <div class="fijo">
+          <h2>Precios base</h2>
+          <p>En pesos mexicanos y sin envío. El precio final depende del diseño, el material, las medidas y la cantidad.</p>
+          <p class="menor">Donde dice “por confirmar”, el taller te aclara si el precio es por pieza, por metro o por juego antes de cotizarte.</p>
+          <a class="boton" href="/cotizacion/" data-evento="cotizar" data-origen="precios">Pedir precio final</a>
+        </div>
+        <TablaPrecios />
+      </div>
+    </div>
+  </section>
+
+  <section class="proceso" id="proceso">
+    <picture class="hilos">
+      <source media="(max-width: 860px)" srcset={hilosAlta} sizes="100vw" width="999" height="1250" />
+      <img srcset={hilosAncha} sizes="100vw" width="1903" height="826" alt={imagen('hilos-y-cinta').alt} loading="lazy" decoding="async" />
+    </picture>
+    <div class="marco"><div class="pasos-pedido">
+      <h2>Cómo se hace un pedido</h2>
+      <ol>{proceso.map((p) => <li><h3>{p.titulo}</h3><p>{p.texto}</p></li>)}</ol>
+    </div></div>
+  </section>
+
+  <section class="taller" id="ubicacion">
+    <div class="foto-fachada descubre"><Image src={fachada} alt="Fachada rosa del taller GOAR en Jaime Nunó 512, Moroleón, con dos puertas de herrería negra" widths={[480, 760, 1200]} sizes="(max-width: 860px) 100vw, 46vw" quality={78} loading="lazy" /></div>
+    <div class="datos">
+      <h2>Un taller familiar, con dirección y con nombre</h2>
+      <dl class="ventajas">{ventajas.map(([t, x]) => <div><dt>{t}</dt><dd>{x}</dd></div>)}</dl>
+      <address><b>{d.calle}</b>, {d.ciudad}, {d.estado}, {d.pais}. C.P. {d.cp}</address>
+      <div class="acciones">
+        <a class="boton" href={negocio.mapa} target="_blank" rel="noopener" data-evento="mapa"><Icono n="mapa" />Abrir en Google Maps</a>
+        <a class="boton linea" href="/taller/">Conocer el taller</a>
+      </div>
+      <ul class="medios">
+        <li><a class="enlace" href={`tel:${negocio.telefono.internacional}`} data-evento="llamada">{negocio.telefono.visible}</a></li>
+        <li><a class="enlace" href={`mailto:${negocio.correo}`} data-evento="correo">{negocio.correo}</a></li>
+        <li><a class="enlace" href={negocio.facebook} target="_blank" rel="noopener" data-evento="facebook">Facebook de GOAR</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion preguntas">
+    <div class="marco">
+      <div class="lleva">
+        <a href="/catalogo-goar.pdf" download data-evento="descarga_catalogo" data-origen="inicio_portada" tabindex="-1" aria-hidden="true"><Image src={portadaPdf} alt="" widths={[320, 520]} sizes="260px" loading="lazy" /></a>
+        <div><h2>Llévate el catálogo</h2><p>Productos, precios base y condiciones en un PDF ligero, listo para reenviar por WhatsApp.</p><a class="boton linea" href="/catalogo-goar.pdf" download data-evento="descarga_catalogo" data-origen="inicio"><Icono n="descargar" />Descargar catálogo en PDF</a></div>
+      </div>
+      <div><h2>Antes de cotizar</h2>
+        <div class="dudas">{preguntas.map((q) => <details><summary>{q.p}<Icono n="mas" /></summary><p>{q.r}</p></details>)}</div></div>
+    </div>
+  </section>
+
+  <section class="cierre sobre-marino" id="cotizar">
+    <div class="banda corre" aria-hidden="true"></div>
+    <div class="marco">
+      <h2>Dinos qué prenda haces y te cotizamos el tejido</h2>
+      <div class="acciones">
+        <a class="boton" href="/cotizacion/" data-evento="cotizar" data-origen="cierre">Armar mi cotización</a>
+        <a class="boton linea" href={`https://wa.me/${negocio.telefono.whatsapp}?text=${encodeURIComponent('Hola, don Rigoberto. Quiero cotizar un pedido de punto tejido. La prenda que hago es: ')}`} target="_blank" rel="noopener" data-evento="whatsapp" data-origen="cierre"><Icono n="whatsapp" />Escribir por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+  <script>import '@/scripts/inicio';</script>
+</Base>
+<style>
+  .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .encabeza { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 48px; margin-bottom: clamp(28px, 4vw, 56px); } .encabeza .enlace { padding-block: 9px; }
+
+  /* Portada: el texto vive en el vacío de la propia fotografía */
+  .heroe { position: relative; background: var(--foto); overflow: hidden; }
+  .portada img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 30%; }
+  .heroe .marco { position: relative; min-height: clamp(520px, calc(100svh - 80px - clamp(92px, 12vw, 176px) + 40px), 860px); display: grid; align-items: center; }
+  .dice { width: min(50%, 700px); padding-block: 48px; } .dice h1 { font-size: clamp(2.5rem, 1.1rem + 3.7vw, 5rem); line-height: 1.04; letter-spacing: -0.025em; }
+  .dice p { margin-top: 24px; font-size: 1.125rem; max-width: 33em; }
+
+  /* Índice vivo de categorías */
+  .indice ul { position: relative; --pane: 44%; min-height: min(44vw, 640px); }
+  .indice li { width: calc(100% - var(--pane) - clamp(32px, 6vw, 96px)); border-top: 1px solid var(--linea); } .indice li:last-child { border-bottom: 1px solid var(--linea); }
+  .indice a { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 16px; padding: 11px 0 12px; text-decoration: none; }
+  .nombre { font: 600 clamp(1.3rem, 0.9rem + 1.15vw, 1.95rem)/1.15 var(--display); letter-spacing: -0.015em; color: var(--marino); transition: translate 0.35s var(--sale); }
+  .indice .precio { color: var(--gris); font-weight: 500; font-size: 0.9688rem; }
+  @media (min-width: 861px) {
+    .indice .muestra { position: absolute; right: 0; top: 0; width: var(--pane); height: 100%; background: var(--foto); visibility: hidden; }
+    .indice .previa .muestra { visibility: visible; z-index: 1; } .indice .activa .muestra { visibility: visible; z-index: 2; animation: pasadas 0.55s steps(20) both; }
+    .indice .activa .nombre { translate: 14px 0; } .indice .activa .nombre::before { content: ''; position: absolute; left: -14px; top: 0.12em; bottom: 0.05em; width: 3px; background: var(--oro); } .nombre { position: relative; }
+  }
+
+  /* De la pieza a la puntada */
+  .acercamiento { position: relative; background: var(--marino); }
+  .cuadro { position: relative; overflow: hidden; } .macro { position: absolute; inset: 0; } .macro::after { content: ''; position: absolute; inset: 0; background: rgb(12 25 48 / 0.62); }
+  .pieza { display: none; } .textos { position: relative; padding-block: clamp(88px, 13vw, 200px); }
+  .textos h2 { font-size: clamp(2.2rem, 1.3rem + 3.8vw, 4.8rem); max-width: 13em; line-height: 1.05; }
+  .pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px clamp(24px, 5vw, 80px); margin-top: clamp(36px, 5vw, 72px); } .pasos h3 { font-size: clamp(1.4rem, 1.2rem + 0.8vw, 2rem); } .pasos p { margin-top: 8px; font-size: 1.125rem; }
+  @media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
+    .acercamiento { height: 330svh; view-timeline: --cerca block; --linea-cerca: --cerca; /* con var(): el minificador fusiona animation-timeline en animation y la rompe */ }
+    .cuadro { position: sticky; top: 0; height: 100svh; }
+    .pieza { display: block; position: absolute; inset: 0; background: var(--foto); transform-origin: 52% 57%; animation: entrar linear both; animation-timeline: var(--linea-cerca); animation-range: contain 0% contain 42%; }
+    @keyframes entrar { 0% { transform: scale(1); opacity: 1; } 62% { opacity: 1; } 100% { transform: scale(6); opacity: 0; visibility: hidden; } }
+    .macro { animation: alejar linear both; animation-timeline: var(--linea-cerca); animation-range: contain 18% contain 100%; } @keyframes alejar { from { transform: scale(1.7); } to { transform: scale(1.04); } }
+    .textos { position: absolute; inset: 0; padding-block: clamp(110px, 16vh, 180px) clamp(100px, 13vh, 150px); display: flex; flex-direction: column; justify-content: space-between; }
+    .textos h2 { animation: tinta linear both; animation-timeline: var(--linea-cerca); animation-range: contain 24% contain 38%; } @keyframes tinta { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0 0 -10% 0); } }
+    .pasos { margin: 0; } .pasos > div { animation: subir linear both; animation-timeline: var(--linea-cerca); animation-range: contain 42% contain 54%; } .pasos > div:nth-child(2) { animation-range: contain 56% contain 68%; } .pasos > div:nth-child(3) { animation-range: contain 70% contain 82%; }
+    @keyframes subir { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0 0 -10% 0); } }
+  } }
+
+  .estudio { background: var(--foto); padding-block: clamp(48px, 7vw, 112px); }
+  .estudio .marco { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(24px, 5vw, 88px); align-items: center; }
+  .lienzo-inicio { margin-left: calc(var(--margen) * -0.6); } .lienzo-inicio canvas { width: 100%; height: auto; aspect-ratio: 4 / 3; }
+  .controles { display: grid; gap: 24px; justify-items: start; }
+  .modelos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 10px; margin-top: 12px; } .modelos label { position: relative; cursor: pointer; font-size: 0.9375rem; line-height: 1.3; } .modelos input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; z-index: 1; } .modelos img { margin-bottom: 6px; outline: 1.5px solid #b9b2a8; } .modelos input:checked + img { outline: 3px solid var(--marino); } .modelos input:checked ~ span { font-weight: 700; } .modelos input:focus-visible + img { outline: 3px solid var(--oro-tinta); outline-offset: 3px; }
+
+  /* Sectores: una foto grande y cuatro renglones a distinto paso */
+  .sectores ul { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(36px, 4.5vw, 72px) clamp(16px, 2.4vw, 40px); }
+  .sectores a { text-decoration: none; display: grid; gap: 16px; } .sectores .muestra { background: var(--foto); } .txt { display: grid; gap: 8px; align-content: start; } .sectores h3 { font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.9rem); } .que { color: var(--gris); max-width: 46ch; }
+  .s0 { grid-column: 1 / 8; grid-row: span 2; } .s0 a { height: 100%; grid-template-rows: 1fr auto; } .s1 { grid-column: 8 / 13; } .s1 .muestra { aspect-ratio: 3 / 2; } .s2 { grid-column: 9 / 13; } .s2 .muestra { aspect-ratio: 1; }
+  .s3 { grid-column: 1 / 6; } .s3 .muestra { aspect-ratio: 5 / 3.6; } .s4 { grid-column: 6 / 13; } .s4 .muestra { aspect-ratio: 7 / 3.6; }
+  .sectores .muestra :global(img) { transition: scale 0.9s var(--sale); } @media (hover: hover) { .sectores a:hover h3 { text-decoration: underline; text-decoration-color: var(--oro); text-decoration-thickness: 3px; text-underline-offset: 0.18em; } .sectores a:hover .muestra :global(img) { scale: 1.03; } }
+
+  .precios { padding-bottom: var(--aire); }
+  .destacados { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px clamp(14px, 2vw, 32px); }
+  .lista { display: grid; grid-template-columns: 1fr 1.7fr; gap: clamp(32px, 7vw, 128px); align-items: start; margin-top: var(--aire); }
+  .fijo { display: grid; gap: 22px; justify-items: start; } @media (min-width: 861px) { .fijo { position: sticky; top: 120px; } }
+
+  .proceso { position: relative; background: #e8e2dd; overflow: hidden; } .hilos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
+  .proceso .marco { position: relative; } .pasos-pedido { width: min(42%, 620px); padding-block: clamp(64px, 8vw, 128px); }
+  .proceso ol { counter-reset: p; display: grid; grid-template-columns: 1fr 1fr; gap: 36px clamp(20px, 2.6vw, 44px); margin-top: clamp(28px, 3.4vw, 52px); } .proceso li { counter-increment: p; } .proceso li::before { content: counter(p); display: block; font: 600 2.4rem/1 var(--display); color: var(--oro-tinta); margin-bottom: 12px; } .proceso li p { margin-top: 8px; font-size: 1rem; line-height: 1.55; }
+
+  .taller { display: grid; grid-template-columns: 46% 1fr; background: var(--papel); } .foto-fachada { overflow: hidden; min-height: 760px; position: relative; } .foto-fachada img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; }
+  .datos { padding: clamp(56px, 7vw, 112px) var(--margen) clamp(56px, 7vw, 112px) clamp(32px, 6vw, 104px); align-self: center; max-width: 820px; }
+  .ventajas { display: grid; grid-template-columns: 1fr 1fr; gap: 28px clamp(24px, 3vw, 48px); margin-top: 36px; } dt { font: 600 1.1875rem/1.3 var(--display); color: var(--marino); margin-bottom: 6px; } dd { color: var(--gris); line-height: 1.55; }
+  address { font-style: normal; margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--linea); font-size: 1.125rem; } .taller .acciones { margin-top: 20px; } .medios { display: flex; flex-wrap: wrap; gap: 2px 28px; margin-top: 14px; } .medios a { display: inline-block; padding-block: 9px; }
+
+  .preguntas { background: var(--lienzo); } .preguntas .marco { display: grid; grid-template-columns: 1fr 1.35fr; gap: clamp(40px, 7vw, 128px); align-items: start; }
+  .lleva { display: grid; grid-template-columns: minmax(150px, 230px) 1fr; gap: clamp(20px, 2.6vw, 40px); align-items: center; } .lleva h2 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.2rem); } .lleva p { margin-block: 12px 22px; } .lleva img { width: 100%; box-shadow: 0 18px 36px -18px rgb(15 31 56 / 0.5); transition: rotate 0.5s var(--sale), translate 0.5s var(--sale); rotate: -2deg; } @media (hover: hover) { .lleva a:hover img { rotate: 0deg; translate: 0 -4px; } }
+  .dudas { margin-top: 24px; } details { border-top: 1px solid #cfcac0; } details:last-child { border-bottom: 1px solid #cfcac0; }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 18px 0; font: 600 1.1875rem/1.35 var(--display); color: var(--marino); }
+  summary::-webkit-details-marker { display: none; } summary :global(svg) { flex: none; transition: rotate 0.3s var(--sale); } details[open] summary :global(svg) { rotate: 45deg; } details p { padding-bottom: 24px; }
+
+  .cierre .marco { padding-block: clamp(64px, 8vw, 128px); } .cierre h2 { max-width: 15em; font-size: clamp(2.1rem, 1.3rem + 3.6vw, 4.4rem); line-height: 1.06; }
+
+  /* Tableta apaisada: la portada enseña más del lado vacío y los hilos bajan para no quedar detrás del texto. */
+  @media (min-width: 861px) and (max-width: 1280px) {
+    .portada img { object-position: 26% 30%; } .dice { width: 47%; } .dice h1 { font-size: clamp(2.5rem, 4.5vw, 3.4rem); }
+    .proceso { background: #e9e5e1; display: flex; flex-direction: column-reverse; } .hilos img { position: static; height: auto; margin-top: 12px; mask-image: linear-gradient(transparent, #000 4%); } .proceso .marco { z-index: 1; width: 100%; } .pasos-pedido { width: auto; padding-bottom: 0; } .proceso ol { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (max-width: 1180px) { .ventajas { grid-template-columns: 1fr; gap: 20px; } .lleva { grid-template-columns: 1fr; } .lleva a:first-child { max-width: 230px; } }
+  @media (max-width: 860px) {
+    /* En celular la foto vertical empieza debajo del texto, encimando su parte vacía. */
+    .heroe { background: #ebe5e2; display: flex; flex-direction: column-reverse; } .portada { display: block; } .portada img { position: static; width: 100%; height: auto; margin-top: -40%; }
+    .heroe .marco { position: relative; z-index: 1; min-height: 0; display: block; padding-top: 28px; } .dice { width: auto; padding: 0; } .dice h1 { font-size: clamp(2.15rem, 1.2rem + 4.6vw, 3.4rem); } .dice p { margin-top: 14px; font-size: 1.0625rem; }
+    .dice .acciones { margin-top: 20px; display: grid; grid-template-columns: 1.25fr 1fr; } .dice .boton { padding-inline: 0.6em; }
+
+    .indice ul { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--margen) * -1); padding-inline: var(--margen); scroll-padding-inline: var(--margen); min-height: 0; scrollbar-width: none; } .indice ul::-webkit-scrollbar { display: none; }
+    .indice li { flex: 0 0 66%; max-width: 300px; width: auto; scroll-snap-align: start; } .indice li, .indice li:last-child { border: 0; } .indice a { grid-template-columns: 1fr; gap: 4px; padding: 0; } .indice .muestra { aspect-ratio: 4 / 5; background: var(--foto); margin-bottom: 10px; } .nombre { font-size: 1.3rem; }
+
+    .pasos { grid-template-columns: 1fr; gap: 20px; } .textos h2 { font-size: clamp(2.1rem, 1.4rem + 3.4vw, 3rem); } .pasos p { margin-top: 4px; font-size: 1.0625rem; }
+    .estudio .marco, .lista, .preguntas .marco { grid-template-columns: minmax(0, 1fr); } .estudio { padding-top: 24px; } .estudio .marco { gap: 8px; } .lienzo-inicio { margin-inline: -8px; } .controles .boton { width: 100%; }
+    .sectores ul { display: grid; grid-template-columns: 1fr; gap: 26px; } .sectores li { grid-column: 1 / -1; grid-row: auto; } .sectores li:not(.s0) a { grid-template-columns: 38% 1fr; gap: 16px; align-items: center; } .sectores li:not(.s0) .muestra { aspect-ratio: 1; } .s0 .muestra { margin-inline: calc(var(--margen) * -1); aspect-ratio: 5 / 4; } .s0 a { height: auto; } .que { font-size: 0.9688rem; line-height: 1.45; }
+    .sectores li:not(.s0) .que { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+    .destacados { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .proceso { background: #eae6e3; display: flex; flex-direction: column-reverse; } .hilos img { position: static; height: auto; margin-top: -28%; } .proceso .marco { z-index: 1; } .pasos-pedido { width: auto; padding-block: 64px 0; } .proceso ol { grid-template-columns: 1fr; gap: 24px; } .proceso li { display: grid; grid-template-columns: 48px 1fr; } .proceso li::before { grid-row: span 2; margin: 0; font-size: 2.1rem; }
+    .taller { grid-template-columns: minmax(0, 1fr); } .foto-fachada { min-height: 0; aspect-ratio: 1; } .datos { padding: 40px var(--margen) var(--aire); }
+    .lleva { grid-template-columns: 116px 1fr; align-items: start; } .lleva .boton { padding-inline: 0.8em; }
+    .taller .acciones .boton, .cierre .acciones .boton, .fijo .boton { width: 100%; }
+  }
+</style>

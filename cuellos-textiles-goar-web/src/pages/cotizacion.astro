@@ -1,0 +1,100 @@
+---
+import Base from '@/layouts/Base.astro';
+import { getImage } from 'astro:assets';
+import Icono from '@/components/Icono.astro';
+import { negocio, productos } from '@/lib/datos';
+import { ESTADOS } from '@/lib/cotizacion';
+import { imagen } from '@/lib/imagenes';
+import goar from '@/assets/marca/goar.png';
+const minis = Object.fromEntries(await Promise.all(productos.map(async (p) => [p.slug, (await getImage({ src: imagen(p.imagenes[0]).src, width: 240, quality: 74, format: 'webp' })).src])));
+const logo = (await getImage({ src: goar, width: 420, format: 'png' })).src;
+---
+<Base titulo="Arma tu cotización de punto tejido | GOAR" descripcion="Reúne los cuellos, cintas y pretinas que necesitas y envía tu solicitud completa por WhatsApp al taller GOAR, en Moroleón, Guanajuato." noindex>
+  <div class="marco pagina">
+    <h1>Mi cotización</h1>
+    <div class="vacia" data-vacia hidden>
+      <p class="guia">Todavía no agregas productos. Elige uno del catálogo o diseña el tuyo, y aquí lo juntamos todo en un solo mensaje para el taller.</p>
+      <div class="acciones"><a class="boton" href="/catalogo/">Elegir del catálogo</a><a class="boton linea" href="/estudio-de-diseno/">Diseñar el mío</a></div>
+      <p>¿Prefieres explicarlo con tus palabras? <a class="enlace" href={`https://wa.me/${negocio.telefono.whatsapp}?text=${encodeURIComponent('Hola, don Rigoberto. Quiero cotizar un pedido de punto tejido. Necesito: ')}`} target="_blank" rel="noopener" data-evento="whatsapp" data-origen="cotizacion_vacia">Escríbenos por WhatsApp</a></p>
+    </div>
+    <noscript><p class="guia">Para armar la cotización aquí necesitas activar JavaScript. También puedes <a class="enlace" href={`https://wa.me/${negocio.telefono.whatsapp}`}>escribirnos por WhatsApp al {negocio.telefono.visible}</a>.</p></noscript>
+    <div class="cuerpo" data-cuerpo hidden data-minis={JSON.stringify(minis)} data-logo={logo}>
+      <section aria-labelledby="t-prod">
+        <h2 id="t-prod">Productos</h2>
+        <ul class="lineas" data-lineas></ul>
+        <div class="mas-productos"><a class="enlace" href="/catalogo/">Agregar del catálogo</a><a class="enlace" href="/estudio-de-diseno/">Agregar un diseño propio</a><button class="texto-boton" type="button" data-vaciar>Vaciar cotización</button></div>
+      </section>
+      <form id="enviar" novalidate>
+        <div class="total" aria-live="polite">
+          <p class="t-fila"><span>Cantidad total</span><b data-piezas></b></p>
+          <p class="t-fila grande" data-fila-estimado><span data-rotulo-estimado></span><b data-estimado></b></p>
+          <p class="menor" data-pendientes></p>
+          <p class="aviso-min" data-minimo></p>
+          <p class="menor">Es un estimado sin envío. El taller confirma el precio final según diseño, material, medidas y cantidad.</p>
+        </div>
+        <h2>¿A quién le cotizamos?</h2>
+        <div class="errores" data-errores role="alert" tabindex="-1" hidden><p>Falta completar esto para enviar:</p><ul></ul></div>
+        <div class="campo"><label for="nombre">Tu nombre</label><input class="entrada" id="nombre" name="nombre" autocomplete="name" maxlength="80" aria-describedby="e-nombre" /><p class="fallo" id="e-nombre"></p></div>
+        <div class="campo"><label for="negocio">Nombre de tu negocio <span class="menor">(opcional si pones tu nombre)</span></label><input class="entrada" id="negocio" name="negocio" autocomplete="organization" maxlength="80" /></div>
+        <div class="dos">
+          <div class="campo"><label for="ciudad">Ciudad</label><input class="entrada" id="ciudad" name="ciudad" autocomplete="address-level2" maxlength="80" aria-describedby="e-ciudad" /><p class="fallo" id="e-ciudad"></p></div>
+          <div class="campo"><label for="estado">Estado</label><select class="entrada" id="estado" name="estado" autocomplete="address-level1" aria-describedby="e-estado"><option value="">Elige uno</option>{ESTADOS.map((e) => <option>{e}</option>)}</select><p class="fallo" id="e-estado"></p></div>
+        </div>
+        <div class="campo"><label for="comentario">Comentario <span class="menor">(opcional)</span></label><textarea class="entrada" id="comentario" name="comentario" maxlength="400" placeholder="Ej. lo necesito para el regreso a clases"></textarea></div>
+        <button class="boton enviar" type="submit"><Icono n="whatsapp" />Enviar por WhatsApp</button>
+        <div class="enviada" data-enviada tabindex="-1" hidden>
+          <p><b>Abrimos WhatsApp con tu solicitud escrita.</b> Falta que presiones enviar en el chat.</p>
+          <p data-con-diseno hidden>WhatsApp no adjunta tus diseños solo. Descarga las imágenes y mándalas en el mismo chat.</p>
+          <button class="boton" type="button" data-imagenes hidden><Icono n="descargar" /><span></span></button>
+          <p><a class="enlace" data-reabrir target="_blank" rel="noopener">Abrir WhatsApp otra vez</a></p>
+        </div>
+        <div class="otras"><button class="texto-boton" type="button" data-pdf><Icono n="descargar" />Descargar resumen en PDF</button><button class="texto-boton" type="button" data-copiar><Icono n="copiar" />Copiar mensaje</button></div>
+        <p class="menor">Tu nombre y ciudad sólo se usan para escribir el mensaje y el PDF. Esta página no los guarda.</p>
+      </form>
+    </div>
+    <template id="t-linea">
+      <li>
+        <div class="mini"></div>
+        <div class="info"><h3></h3><p class="menor" data-desc></p><p class="p-linea" data-precio></p></div>
+        <div class="cant"><label>Cantidad</label><div class="paso"><button type="button" data-suma="-1"><Icono n="menos" /></button><input class="entrada" inputmode="numeric" autocomplete="off" /><button type="button" data-suma="1"><Icono n="mas" /></button></div><p class="fallo" role="alert"></p></div>
+        <details><summary>Editar detalles<Icono n="mas" /></summary><div class="edita">
+          <div class="campo"><label>Versión</label><select class="entrada" data-k="variante"></select></div>
+          <div class="campo" data-solo-sin><label>Colores</label><input class="entrada" data-k="colores" maxlength="120" /></div>
+          <div class="campo"><label>Medidas</label><input class="entrada" data-k="medidas" maxlength="120" /></div>
+          <div class="campo ancho"><label>Notas para el taller</label><textarea class="entrada" data-k="notas" maxlength="300"></textarea></div></div></details>
+        <div class="acc-linea"><a class="texto-boton" data-editar hidden>Editar diseño</a><button class="texto-boton" type="button" data-imagen hidden>Descargar imagen</button><button class="texto-boton" type="button" data-duplicar>Duplicar</button><button class="texto-boton" type="button" data-quitar>Quitar</button></div>
+      </li>
+    </template>
+  </div>
+  <script>import '@/scripts/cotizacion-pagina';</script>
+</Base>
+<style>
+  .marco { padding-block: clamp(28px, 4vw, 60px) var(--aire); }
+  /* El contenido depende de lo guardado en el navegador: se reserva la pantalla para que el pie no brinque al cargar. */
+  .pagina { min-height: 100svh; }
+  .vacia { display: grid; gap: 28px; margin-top: 20px; padding-bottom: 40px; } .acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+  .cuerpo { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 104px); align-items: start; margin-top: clamp(24px, 3vw, 44px); }
+  h2 { font-size: 1.5rem; }
+  .lineas { margin-top: 16px; }
+  .lineas li { display: grid; grid-template-columns: 148px minmax(0, 1fr) 176px; gap: 4px 20px; padding-block: 24px; border-top: 1px solid var(--linea); align-items: start; }
+  .mini { grid-row: 1 / span 3; background: var(--foto); aspect-ratio: 4 / 3; overflow: hidden; } .mini :global(:is(img, canvas)) { width: 100%; height: 100%; object-fit: cover; }
+  .info h3 { font-size: 1.25rem; } .p-linea { font-weight: 600; margin-top: 6px; font-size: 0.9688rem; line-height: 1.4; }
+  .cant label { font-weight: 600; font-size: 0.9375rem; } .cant input { font-weight: 600; font-variant-numeric: tabular-nums; text-align: center; padding-inline: 4px; border: 0; }
+  .paso { display: grid; grid-template-columns: 44px 1fr 44px; margin-top: 4px; border: 1.5px solid #8b94a1; border-radius: 3px; background: #fff; } .paso button { border: 0; background: none; display: grid; place-items: center; min-height: 47px; }
+  .acc-linea a { display: inline-flex; align-items: center; }
+  details { grid-column: 2 / -1; } summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; } summary::-webkit-details-marker { display: none; } summary :global(svg) { width: 18px; } details[open] summary :global(svg) { rotate: 45deg; }
+  .edita { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-block: 8px 12px; } .ancho { grid-column: 1 / -1; }
+  .acc-linea { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: -6px; }
+  .mas-productos { display: flex; flex-wrap: wrap; gap: 4px 28px; align-items: center; border-top: 1px solid var(--linea); padding-top: 18px; } .mas-productos a { padding-block: 9px; }
+  form { display: grid; gap: 18px; }
+  .total { background: var(--lienzo); padding: 22px clamp(18px, 2vw, 28px); display: grid; gap: 8px; margin-bottom: 10px; } .total p:empty { display: none; }
+  .t-fila { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; } .grande b { white-space: nowrap; font: 600 1.75rem/1.2 var(--display); color: var(--marino); }
+  .aviso-min { font-weight: 600; } .aviso-min:global([data-tipo='falta']) { color: var(--error); }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } label .menor { font-weight: 400; }
+  .errores { border: 2px solid var(--error); padding: 14px 18px; } .errores p { font-weight: 600; } .errores ul { list-style: disc; padding-left: 20px; } .errores :global(a) { display: inline-block; padding-block: 4px; color: var(--error); }
+  .enviar { min-height: 58px; font-size: 1.125rem; } .enviada { background: var(--marino); color: var(--papel); padding: 18px 20px; display: grid; gap: 8px; } .enviada .enlace { color: inherit; }
+  .otras { display: flex; flex-wrap: wrap; gap: 0 26px; } .otras button { display: inline-flex; align-items: center; gap: 8px; } .otras :global(svg) { width: 20px; }
+  @media (max-width: 860px) { .cuerpo { grid-template-columns: minmax(0, 1fr); }
+    .lineas li { grid-template-columns: 92px minmax(0, 1fr); gap: 10px 14px; } .mini { grid-row: auto; } .cant { grid-column: 1 / -1; display: grid; grid-template-columns: 92px 190px; gap: 0 14px; align-items: center; } .cant p { grid-column: 1 / -1; } details, .acc-linea { grid-column: 1 / -1; } .info h3 { font-size: 1.125rem; } }
+  @media (max-width: 420px) { .edita { grid-template-columns: 1fr; } .dos { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,48 @@
+---
+import Base from '@/layouts/Base.astro';
+import Foto from '@/components/Foto.astro';
+import Icono from '@/components/Icono.astro';
+import Tarjeta from '@/components/Tarjeta.astro';
+import { negocio, productoDe, sectores } from '@/lib/datos';
+export const getStaticPaths = () => sectores.map((s) => ({ params: { sector: s.slug }, props: { s } }));
+const { s } = Astro.props;
+const otros = sectores.filter((x) => x.id !== s.id);
+const wa = `https://wa.me/${negocio.telefono.whatsapp}?text=${encodeURIComponent(`Hola, don Rigoberto. Vi la página de GOAR (${s.nombre.toLowerCase()}) y quiero cotizar: `)}`;
+---
+<Base titulo={`${s.seoTitulo} | GOAR`} descripcion={s.seoDescripcion} migas={[{ n: 'Inicio', u: '/' }, { n: s.nombre, u: `/para/${s.slug}/` }]}>
+  <section class="abre">
+    <div class="marco">
+      <div class="dice"><h1>{s.h1}</h1><p class="guia">{s.intro}</p>
+        <div class="acciones"><a class="boton" href="/cotizacion/" data-evento="cotizar" data-origen={`para_${s.id}`}>Cotizar mi pedido</a><a class="boton linea" href={wa} target="_blank" rel="noopener" data-evento="whatsapp" data-origen={`para_${s.id}`}><Icono n="whatsapp" />Preguntar por WhatsApp</a></div>
+      </div>
+      <div class="foto llena"><Foto clave={s.imagen} sizes="(max-width: 860px) 100vw, 52vw" prioridad /></div>
+    </div>
+  </section>
+  <section class="marco piezas"><h2>Piezas que te pueden servir</h2>
+    <ul>{s.productos.map((x) => <li><Tarjeta p={productoDe(x)!} rapido /></li>)}</ul>
+    <p class="nota-imagen">Imágenes ilustrativas. Precios base en pesos mexicanos, sujetos a confirmación.</p>
+  </section>
+  <section class="sobre-marino manda"><div class="marco">
+    <h2>Para cotizarte sin tantas vueltas, mándanos</h2>
+    <ul>{s.mandar.map((x) => <li>{x}</li>)}</ul>
+    <div class="acciones"><a class="boton" href="/estudio-de-diseno/">Diseñar mi pieza</a><a class="boton linea" href="/catalogo-goar.pdf" download data-evento="descarga_catalogo" data-origen={`para_${s.id}`}><Icono n="descargar" />Descargar catálogo</a></div>
+  </div></section>
+  <section class="marco dudas"><h2>Lo que suelen preguntar</h2>
+    <dl>{s.dudas.map((q) => <div><dt>{q.p}</dt><dd>{q.r}</dd></div>)}</dl>
+  </section>
+  <nav class="marco otros" aria-label="Otros negocios que atendemos"><h2>También trabajamos para</h2><ul>{otros.map((o) => <li><a class="enlace" href={`/para/${o.slug}/`}>{o.nombre}</a></li>)}</ul></nav>
+</Base>
+<style>
+  .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .abre { background: var(--foto); overflow: hidden; } .abre .marco { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 5vw, 80px); align-items: center; }
+  .dice { padding-block: clamp(40px, 6vw, 96px); } .dice h1 { font-size: clamp(2.1rem, 1.4rem + 2.8vw, 3.7rem); } .dice .guia { margin-top: 20px; color: var(--tinta); }
+  .foto { align-self: stretch; min-height: clamp(380px, 42vw, 640px); margin-right: calc(var(--sangra) * -1); }
+  .piezas { padding-block: var(--aire); } .piezas ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px clamp(14px, 2vw, 32px); margin-top: 36px; } .nota-imagen { margin-top: 32px; }
+  .manda .marco { padding-block: clamp(56px, 7vw, 108px); display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px clamp(32px, 7vw, 120px); } .manda .marco > ul { display: grid; gap: 18px; font: 500 clamp(1.15rem, 1rem + 0.7vw, 1.5rem)/1.45 var(--display); } .manda li + li { border-top: 1px solid #33486a; padding-top: 18px; } .manda .acciones { grid-column: 2; margin-top: 12px; }
+  .dudas { padding-block: var(--aire) 0; display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px clamp(32px, 7vw, 120px); } dl { display: grid; gap: 32px; } dt { font: 600 1.25rem/1.35 var(--display); color: var(--marino); margin-bottom: 8px; }
+  .otros { padding-block: clamp(48px, 6vw, 88px) var(--aire); } .otros h2 { font-size: 1.5rem; } .otros ul { display: flex; flex-wrap: wrap; gap: 4px 32px; margin-top: 12px; } .otros a { display: inline-block; padding-block: 9px; }
+  @media (max-width: 860px) {
+    .abre .marco, .manda .marco, .dudas { grid-template-columns: minmax(0, 1fr); } .abre .marco { gap: 0; } .dice { padding-block: 32px 28px; } .foto { margin-inline: calc(var(--margen) * -1); min-height: 0; aspect-ratio: 5 / 4; }
+    .piezas ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .manda .acciones { grid-column: 1; } .acciones .boton { width: 100%; }
+  }
+</style>

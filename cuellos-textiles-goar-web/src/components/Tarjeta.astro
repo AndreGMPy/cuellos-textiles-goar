@@ -1,0 +1,38 @@
+---
+import { getImage } from 'astro:assets';
+import Foto from './Foto.astro';
+import Icono from './Icono.astro';
+import { negocio, rutaProducto, textoPrecio, type Producto } from '@/lib/datos';
+import { imagen } from '@/lib/imagenes';
+interface Props { p: Producto; nivel?: 'h2' | 'h3'; prioridad?: boolean; rapido?: boolean; sizes?: string }
+const { p, nivel: H = 'h3', prioridad = false, rapido = false, sizes = '(max-width: 860px) 46vw, 24vw' } = Astro.props;
+// Las prendas originales vienen recortadas sobre blanco: se muestran completas.
+const recortada = (k: string) => p.familia === 'prendas-de-punto' && !imagen(k).archivo.startsWith('assets-goar-v2/');
+const otra = p.imagenes[1] && !recortada(p.imagenes[1]) ? (await getImage({ src: imagen(p.imagenes[1]).src, width: 480, quality: 74, format: 'webp' })).src : undefined;
+---
+<div class="tarjeta">
+  <a href={rutaProducto(p)}>
+    <span class:list={['foto llena', { prenda: recortada(p.imagenes[0]) }]} style={`view-transition-name: foto-${p.slug}`} data-otra={otra}>
+      <Foto clave={p.imagenes[0]} sizes={sizes} anchos={[180, 240, 360, 480, 660]} alt="" prioridad={prioridad} />
+    </span>
+    <H>{p.nombre}</H>
+    <span class="resumen">{p.resumen}</span>
+    <span class="precio">{textoPrecio(p)}</span>
+  </a>
+  {rapido && <button type="button" class="agrega" data-rapido={p.slug} data-variante={p.variantes[0].id} data-nombre={p.nombre} data-cantidad={negocio.pedidoMinimo} aria-label={`Agregar ${negocio.pedidoMinimo} de ${p.nombre} a mi cotización`}><Icono n="mas" />Agregar {negocio.pedidoMinimo}</button>}
+</div>
+<style>
+  .tarjeta { display: grid; grid-template-rows: 1fr auto; height: 100%; } a { display: grid; align-content: start; text-decoration: none; }
+  .foto { display: block; aspect-ratio: 1; background: var(--foto); margin-bottom: 14px; }
+  .foto :global(img) { transition: scale 0.7s var(--sale); }
+  .foto :global(.otra) { animation: pasadas 0.5s steps(14) both; }
+  a:not(:hover, :focus-visible) .foto :global(.otra) { opacity: 0; animation: none; }
+  .foto.prenda { background: #fff; box-shadow: inset 0 0 0 1px var(--foto); } .foto.prenda :global(img:not(.otra)) { object-fit: contain; padding: 6%; }
+  :is(h2, h3) { font-size: clamp(1.05rem, 0.98rem + 0.4vw, 1.3rem); }
+  @media (hover: hover) { a:hover :global(img) { scale: 1.035; } a:hover :is(h2, h3) { text-decoration: underline; text-decoration-color: var(--oro); text-decoration-thickness: 2px; text-underline-offset: 0.2em; } }
+  .resumen { color: var(--gris); font-size: 0.9688rem; line-height: 1.45; margin-top: 6px; }
+  .precio { font-weight: 600; margin-top: 8px; font-size: 0.9688rem; line-height: 1.4; }
+  .agrega { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 6px; padding: 0 14px 0 9px; border: 1.5px solid #8b94a1; border-radius: 3px; background: none; font-weight: 600; font-size: 0.9375rem; transition: background-color 0.15s, color 0.15s; } .agrega :global(svg) { width: 20px; }
+  @media (hover: hover) { .agrega:hover { background: var(--marino); border-color: var(--marino); color: var(--papel); } } .agrega:active { transform: scale(0.97); }
+  @media (max-width: 560px) { .resumen { display: none; } .foto { margin-bottom: 10px; } .precio { margin-top: 4px; font-size: 0.9375rem; } }
+</style>

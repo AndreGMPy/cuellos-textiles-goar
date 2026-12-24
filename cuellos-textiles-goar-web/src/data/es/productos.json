@@ -1,0 +1,1036 @@
+[
+ {
+  "slug": "cuello-escolar",
+  "estado": "publicado",
+  "familia": "cuellos",
+  "categorias": [
+   "escolares",
+   "rayados"
+  ],
+  "nombre": "Cuello escolar",
+  "resumen": "Con los colores del uniforme, liso o con franjas en la orilla.",
+  "descripcion": "Cuello de punto tejido para uniformes escolares. Lo hacemos liso, con franjas o con letras, en los colores que marque la escuela.",
+  "aplicaciones": [
+   "uniforme-escolar",
+   "polo"
+  ],
+  "imagenes": [
+   "suelto-escolar-marino",
+   "suelto-escolar-blanco",
+   "cuello-marino-franja-blanca",
+   "cuello-blanco-franja-roja-marino",
+   "cuello-rojo-franja-blanca-marino",
+   "cuello-gris-franja-blanca",
+   "cuellos-escolares"
+  ],
+  "variantes": [
+   {
+    "id": "liso-rayado",
+    "nombre": "Liso o rayado",
+    "precio": "cuello-liso-rayado"
+   },
+   {
+    "id": "letras",
+    "nombre": "Con letras",
+    "precio": "cuello-letras"
+   },
+   {
+    "id": "especial",
+    "nombre": "Diseño especial",
+    "precio": null
+   }
+  ],
+  "usos": [
+   "Playeras polo de uniforme diario",
+   "Uniforme deportivo escolar",
+   "Reposición para prendas ya existentes"
+  ],
+  "personalizacion": [
+   "Color del cuello y de las franjas",
+   "Número y grosor de las franjas",
+   "Largo y ancho del cuello",
+   "Letras o iniciales"
+  ],
+  "estudio": {
+   "pieza": "cuello",
+   "base": "#16243f",
+   "secundarios": [
+    "#f3f1ec"
+   ],
+   "franjas": 1,
+   "grosor": 3
+  },
+  "buscar": "escuela colegio uniforme primaria secundaria",
+  "nota": null,
+  "seo": {
+   "titulo": "Cuellos escolares personalizados por mayoreo",
+   "descripcion": "Cuellos tejidos para uniforme escolar con los colores de tu escuela, lisos, rayados o con letras. Desde {{cuello-liso-rayado}} MXN por pieza y pedidos desde 100 piezas."
+  }
+ },
+ {
+  "slug": "cuello-liso",
+  "estado": "publicado",
+  "familia": "cuellos",
+  "categorias": [
+   "lisos"
+  ],
+  "nombre": "Cuello liso",
+  "resumen": "Un solo color, en punta, redondo o alto.",
+  "descripcion": "Cuello de punto tejido de un solo color. Puede ir en punta, redondo o alto, según el corte de tu prenda.",
+  "aplicaciones": [
+   "polo",
+   "uniforme-escolar",
+   "casual"
+  ],
+  "imagenes": [
+   "suelto-liso-blanco",
+   "suelto-liso-marino",
+   "suelto-liso-negro",
+   "cuello-liso-blanco",
+   "cuello-liso-marino",
+   "cuello-liso-redondo-blanco",
+   "cuello-liso-redondo-marino",
+   "cuello-alto-marino",
+   "cuellos-lisos"
+  ],
+  "variantes": [
+   {
+    "id": "liso-rayado",
+    "nombre": "Liso o rayado",
+    "precio": "cuello-liso-rayado"
+   },
+   {
+    "id": "especial",
+    "nombre": "Diseño especial",
+    "precio": null
+   }
+  ],
+  "usos": [
+   "Polos y playeras",
+   "Uniformes de empresa",
+   "Prendas casuales"
+  ],
+  "personalizacion": [
+   "Color, a juego con tu tela",
+   "Forma de la punta",
+   "Largo y ancho del cuello"
+  ],
+  "estudio": {
+   "pieza": "cuello",
+   "patron": "liso"
+  },
+  "buscar": "basico unicolor mao nerú",
+  "nota": null,
+  "seo": {
+   "titulo": "Cuellos lisos para polo por mayoreo",
+   "descripcion": "Cuello liso de punto tejido para polos y uniformes, en punta, redondo o alto. Precio base de {{cuello-liso-rayado}} MXN por pieza, desde 100 piezas."
+  }
+ },
+ {
+  "slug": "cuello-rayado",
+  "estado": "publicado",
+  "familia": "cuellos",
+  "categorias": [
+   "rayados"
+  ],
+  "nombre": "Cuello rayado",
+  "resumen": "Una o varias franjas en la orilla.",
+  "descripcion": "Cuello de punto tejido con franjas a lo largo de la orilla. Tú eliges cuántas, de qué grosor y en qué colores.",
+  "aplicaciones": [
+   "polo",
+   "uniforme-escolar",
+   "deportiva"
+  ],
+  "imagenes": [
+   "suelto-rojo-franjas",
+   "cuello-rojo-franja-blanca-marino",
+   "cuello-marino-franja-blanca-roja",
+   "cuello-blanco-orilla-marino",
+   "cuello-gris-franja-blanca",
+   "cuello-blanco-franja-roja-marino"
+  ],
+  "variantes": [
+   {
+    "id": "liso-rayado",
+    "nombre": "Liso o rayado",
+    "precio": "cuello-liso-rayado"
+   },
+   {
+    "id": "letras",
+    "nombre": "Con letras",
+    "precio": "cuello-letras"
+   },
+   {
+    "id": "especial",
+    "nombre": "Diseño especial",
+    "precio": null
+   }
+  ],
+  "usos": [
+   "Polos de marca",
+   "Uniformes de equipo o empresa",
+   "Prendas deportivas"
+  ],
+  "personalizacion": [
+   "Color del cuello y de las franjas",
+   "Número y grosor de las franjas",
+   "Largo y ancho del cuello",
+   "Letras o iniciales"
+  ],
+  "estudio": {
+   "pieza": "cuello",
+   "base": "#16243f",
+   "secundarios": [
+    "#f3f1ec",
+    "#b81f2d"
+   ],
+   "franjas": 2,
+   "grosor": 2
+  },
+  "buscar": "franjas rayas lineas tipping",
+  "nota": null,
+  "seo": {
+   "titulo": "Cuellos rayados tejidos para polo",
+   "descripcion": "Cuellos tejidos con franjas para polos y uniformes. Elige colores, número y grosor de franjas. Precio base de {{cuello-liso-rayado}} MXN por pieza, desde 100 piezas."
+  }
+ },
+ {
+  "slug": "cuello-con-letras",
+  "estado": "publicado",
+  "familia": "cuellos",
+  "categorias": [
+   "letras"
+  ],
+  "nombre": "Cuello con letras",
+  "resumen": "Iniciales, siglas o el nombre corto de tu marca.",
+  "descripcion": "Cuello de punto tejido con letras o iniciales. Dinos el texto, el color y en qué lado del cuello lo quieres.",
+  "aplicaciones": [
+   "polo",
+   "casual",
+   "uniforme-escolar"
+  ],
+  "imagenes": [
+   "suelto-iniciales",
+   "suelto-letras",
+   "cuello-iniciales-am",
+   "cuello-iniciales-rt",
+   "cuellos-personalizados"
+  ],
+  "variantes": [
+   {
+    "id": "letras",
+    "nombre": "Con letras",
+    "precio": "cuello-letras"
+   },
+   {
+    "id": "especial",
+    "nombre": "Diseño especial",
+    "precio": null
+   }
+  ],
+  "usos": [
+   "Marcas de ropa",
+   "Escuelas y colegios",
+   "Uniformes de empresa"
+  ],
+  "personalizacion": [
+   "Texto y color de las letras",
+   "Lado y tamaño de las letras",
+   "Color del cuello y de las franjas",
+   "Largo y ancho del cuello"
+  ],
+  "estudio": {
+   "pieza": "cuello",
+   "base": "#9dbfe0",
+   "patron": "liso",
+   "letras": "A-M",
+   "colorLetras": "#16243f"
+  },
+  "buscar": "iniciales logo siglas nombre marca bordado",
+  "nota": null,
+  "seo": {
+   "titulo": "Cuellos con letras e iniciales por mayoreo",
+   "descripcion": "Cuellos tejidos con iniciales, siglas o nombre de marca. Precio base de {{cuello-letras}} MXN por pieza, pedidos desde 100 piezas. Taller en Moroleón, Guanajuato."
+  }
+ },
+ {
+  "slug": "cuello-deportivo",
+  "estado": "publicado",
+  "familia": "cuellos",
+  "categorias": [
+   "deportivos"
+  ],
+  "nombre": "Cuello deportivo",
+  "resumen": "Para polos y playeras de equipo.",
+  "descripcion": "Cuello de punto tejido para polos deportivos y playeras de equipo. Se hace liso o con franjas en los colores del club.",
+  "aplicaciones": [
+   "deportiva",
+   "polo"
+  ],
+  "imagenes": [
+   "suelto-tricolor",
+   "cuello-sport-negro",
+   "cuello-sport-blanco",
+   "cuello-sport-gris",
+   "cuello-sport-arena",
+   "cuello-sport-marino",
+   "cuellos-sport"
+  ],
+  "variantes": [
+   {
+    "id": "liso-rayado",
+    "nombre": "Liso o rayado",
+    "precio": "cuello-liso-rayado"
+   },
+   {
+    "id": "letras",
+    "nombre": "Con letras",
+    "precio": "cuello-letras"
+   },
+   {
+    "id": "especial",
+    "nombre": "Diseño especial",
+    "precio": null
+   }
+  ],
+  "usos": [
+   "Playeras de equipo",
+   "Polos deportivos",
+   "Uniformes de clubes y academias"
+  ],
+  "personalizacion": [
+   "Color del cuello y de las franjas",
+   "Número y grosor de las franjas",
+   "Largo y ancho del cuello",
+   "Letras o iniciales"
+  ],
+  "estudio": {
+   "pieza": "cuello",
+   "base": "#1d1d20",
+   "secundarios": [
+    "#f3f1ec"
+   ],
+   "franjas": 2,
+   "grosor": 1
+  },
+  "buscar": "sport equipo futbol club",
+  "nota": null,
+  "seo": {
+   "titulo": "Cuellos deportivos tejidos por mayoreo",
+   "descripcion": "Cuellos tejidos para playeras de equipo y polos deportivos, lisos o con franjas. Precio base de {{cuello-liso-rayado}} MXN por pieza, desde 100 piezas."
+  }
+ },
+ {
+  "slug": "cuello-doble",
+  "estado": "publicado",
+  "familia": "cuellos",
+  "categorias": [
+   "dobles"
+  ],
+  "nombre": "Cuello doble",
+  "resumen": "Dos capas de tejido. Consulta medidas y acabado.",
+  "descripcion": "Cuello doble de punto tejido, incluido en la lista de precios del taller. Cuéntanos para qué prenda lo necesitas y te confirmamos medidas y acabado.",
+  "aplicaciones": [
+   "polo",
+   "casual"
+  ],
+  "imagenes": [
+   "suelto-doble"
+  ],
+  "variantes": [
+   {
+    "id": "base",
+    "nombre": "Cuello doble",
+    "precio": "cuello-doble"
+   },
+   {
+    "id": "especial",
+    "nombre": "Diseño especial",
+    "precio": null
+   }
+  ],
+  "usos": [
+   "Consulta con el taller para qué prendas conviene"
+  ],
+  "personalizacion": [
+   "Colores",
+   "Medidas",
+   "Franjas"
+  ],
+  "estudio": null,
+  "buscar": "",
+  "nota": "La imagen es una referencia. Pregunta al taller cómo queda esta pieza antes de pedirla.",
+  "seo": {
+   "titulo": "Cuellos dobles de punto tejido",
+   "descripcion": "Cuellos dobles de punto tejido por mayoreo, precio base de {{cuello-doble}} MXN sujeto a confirmación. Pedidos desde 100 piezas en Moroleón, Guanajuato."
+  }
+ },
+ {
+  "slug": "cuello-texturizado",
+  "estado": "publicado",
+  "familia": "cuellos",
+  "categorias": [
+   "texturizados"
+  ],
+  "nombre": "Cuello texturizado",
+  "resumen": "Acanalados, puntos gruesos y jaspeados.",
+  "descripcion": "Cuello con relieve: acanalado, de punto grueso o jaspeado. Dale a una prenda sencilla un acabado distinto.",
+  "aplicaciones": [
+   "casual",
+   "polo"
+  ],
+  "imagenes": [
+   "suelto-rombos",
+   "cuello-textura-cafe",
+   "cuello-textura-marfil",
+   "cuello-textura-jaspe",
+   "cuello-textura-gris",
+   "cuello-textura-marino",
+   "cuellos-con-textura"
+  ],
+  "variantes": [
+   {
+    "id": "liso-rayado",
+    "nombre": "Liso o rayado",
+    "precio": "cuello-liso-rayado"
+   },
+   {
+    "id": "letras",
+    "nombre": "Con letras",
+    "precio": "cuello-letras"
+   },
+   {
+    "id": "especial",
+    "nombre": "Diseño especial",
+    "precio": null
+   }
+  ],
+  "usos": [
+   "Polos de marca propia",
+   "Prendas casuales",
+   "Suéteres"
+  ],
+  "personalizacion": [
+   "Tipo de textura",
+   "Color o mezcla de hilos",
+   "Largo y ancho del cuello"
+  ],
+  "estudio": null,
+  "buscar": "acanalado canalé rib jaspeado grueso",
+  "nota": null,
+  "seo": {
+   "titulo": "Cuellos tejidos con textura",
+   "descripcion": "Cuellos tejidos acanalados, de punto grueso y jaspeados para marcas de ropa. Precio base desde {{cuello-liso-rayado}} MXN por pieza, pedidos desde 100 piezas."
+  }
+ },
+ {
+  "slug": "cuello-con-detalle",
+  "estado": "publicado",
+  "familia": "cuellos",
+  "categorias": [
+   "letras"
+  ],
+  "nombre": "Cuello con detalle decorativo",
+  "resumen": "Flores, puntos u orillas onduladas, a cotizar.",
+  "descripcion": "Cuello con flores, puntos u orillas especiales. Cada diseño se revisa antes de cotizar, porque el precio depende del detalle.",
+  "aplicaciones": [
+   "casual",
+   "uniforme-escolar"
+  ],
+  "imagenes": [
+   "cuello-detalle-flor",
+   "cuello-detalle-hojas",
+   "cuello-detalle-puntos",
+   "cuello-detalle-rosa"
+  ],
+  "variantes": [
+   {
+    "id": "especial",
+    "nombre": "Diseño especial",
+    "precio": null
+   }
+  ],
+  "usos": [
+   "Ropa infantil",
+   "Marcas de ropa",
+   "Prendas de temporada"
+  ],
+  "personalizacion": [
+   "Motivo y ubicación",
+   "Colores",
+   "Tipo de orilla",
+   "Largo y ancho del cuello"
+  ],
+  "estudio": null,
+  "buscar": "flores bordado infantil bebe peter pan",
+  "nota": null,
+  "seo": {
+   "titulo": "Cuellos tejidos con detalles decorativos",
+   "descripcion": "Cuellos de punto tejido con flores, puntos y orillas especiales para ropa infantil y marcas. Envía tu diseño y cotiza desde 100 piezas."
+  }
+ },
+ {
+  "slug": "cinta-lisa-o-rayada",
+  "estado": "publicado",
+  "familia": "cintas",
+  "categorias": [
+   "cintas"
+  ],
+  "nombre": "Cinta lisa o rayada",
+  "resumen": "Para vivos, remates y contornos.",
+  "descripcion": "Cinta de punto tejido para acabados. La hacemos lisa o con franjas, en el ancho que pida tu prenda.",
+  "aplicaciones": [
+   "casual",
+   "deportiva",
+   "uniforme-escolar"
+  ],
+  "imagenes": [
+   "cinta-verde-lisa",
+   "cinta-vino-rayada",
+   "cintas-colores",
+   "cinta-tricolor",
+   "cinta-lisa-o-rayada",
+   "cinta-textil"
+  ],
+  "variantes": [
+   {
+    "id": "base",
+    "nombre": "Lisa o rayada",
+    "precio": "cinta-lisa-rayada"
+   },
+   {
+    "id": "especial",
+    "nombre": "Diseño especial",
+    "precio": null
+   }
+  ],
+  "usos": [
+   "Vivos y contornos",
+   "Remates de mangas y bajos",
+   "Detalles de color"
+  ],
+  "personalizacion": [
+   "Color base y color de franjas",
+   "Número y grosor de las franjas",
+   "Ancho de la cinta",
+   "Letras o patrón"
+  ],
+  "estudio": {
+   "pieza": "cinta",
+   "franjas": 1,
+   "grosor": 4
+  },
+  "buscar": "vivo sesgo galon ribete",
+  "nota": null,
+  "seo": {
+   "titulo": "Cinta tejida lisa o rayada por mayoreo",
+   "descripcion": "Cinta de punto tejido lisa o con franjas para acabados de ropa. Precio base de {{cinta-lisa-rayada}} MXN sujeto a confirmación. Fabricada en Moroleón, Guanajuato."
+  }
+ },
+ {
+  "slug": "cinta-para-pants",
+  "estado": "publicado",
+  "familia": "cintas",
+  "categorias": [
+   "cintas"
+  ],
+  "nombre": "Cinta para pants",
+  "resumen": "La franja lateral de tu uniforme deportivo.",
+  "descripcion": "Cinta de punto tejido para los costados del pants. Combínala con la chamarra y el cuello en el mismo pedido.",
+  "aplicaciones": [
+   "pants",
+   "deportiva",
+   "uniforme-escolar"
+  ],
+  "imagenes": [
+   "cinta-pants-dos-franjas",
+   "cinta-para-pants"
+  ],
+  "variantes": [
+   {
+    "id": "base",
+    "nombre": "Lisa o rayada",
+    "precio": "cinta-pants"
+   },
+   {
+    "id": "especial",
+    "nombre": "Diseño especial",
+    "precio": null
+   }
+  ],
+  "usos": [
+   "Costados de pants",
+   "Shorts deportivos",
+   "Conjuntos escolares"
+  ],
+  "personalizacion": [
+   "Color base y color de franjas",
+   "Número y grosor de las franjas",
+   "Ancho de la cinta",
+   "Letras o patrón"
+  ],
+  "estudio": {
+   "pieza": "cinta",
+   "franjas": 2,
+   "grosor": 3
+  },
+  "buscar": "pantalon deportivo lateral franja costado",
+  "nota": null,
+  "seo": {
+   "titulo": "Cinta tejida para pants deportivo",
+   "descripcion": "Cinta de punto tejido para los costados de pants y shorts, con tus colores. Precio base de {{cinta-pants}} MXN sujeto a confirmación. Mayoreo desde 100 piezas."
+  }
+ },
+ {
+  "slug": "cinta-para-chamarra",
+  "estado": "publicado",
+  "familia": "cintas",
+  "categorias": [
+   "cintas"
+  ],
+  "nombre": "Cinta para chamarra",
+  "resumen": "Para mangas, frentes y contornos de chamarra.",
+  "descripcion": "Cinta de punto tejido para mangas y frentes de chamarra. Se teje con los colores del equipo, la escuela o tu marca.",
+  "aplicaciones": [
+   "chamarra",
+   "deportiva",
+   "uniforme-escolar"
+  ],
+  "imagenes": [
+   "cinta-chamarra-gris",
+   "cinta-para-chamarra"
+  ],
+  "variantes": [
+   {
+    "id": "base",
+    "nombre": "Lisa o rayada",
+    "precio": "cinta-chamarra"
+   },
+   {
+    "id": "especial",
+    "nombre": "Diseño especial",
+    "precio": null
+   }
+  ],
+  "usos": [
+   "Mangas de chamarra",
+   "Chamarras escolares y de equipo",
+   "Sudaderas"
+  ],
+  "personalizacion": [
+   "Color base y color de franjas",
+   "Número y grosor de las franjas",
+   "Ancho de la cinta",
+   "Letras o patrón"
+  ],
+  "estudio": {
+   "pieza": "cinta",
+   "franjas": 1,
+   "grosor": 6
+  },
+  "buscar": "sudadera manga universitaria",
+  "nota": null,
+  "seo": {
+   "titulo": "Cinta tejida para chamarra por mayoreo",
+   "descripcion": "Cinta de punto tejido para mangas y frentes de chamarra. Precio base de {{cinta-chamarra}} MXN sujeto a confirmación. Colores a tu medida, desde 100 piezas."
+  }
+ },
+ {
+  "slug": "pretina-doble",
+  "estado": "publicado",
+  "familia": "pretinas-y-punos",
+  "categorias": [
+   "pretinas"
+  ],
+  "nombre": "Pretina doble",
+  "resumen": "Con más cuerpo, para cintura de pants y shorts.",
+  "descripcion": "Pretina ancha de punto tejido doble. Da cuerpo a la cintura de pants, shorts y prendas deportivas.",
+  "aplicaciones": [
+   "pants",
+   "deportiva",
+   "chamarra"
+  ],
+  "imagenes": [
+   "pretina-doblada-marino",
+   "pretina-doble"
+  ],
+  "variantes": [
+   {
+    "id": "base",
+    "nombre": "Lisa",
+    "precio": "pretina-doble"
+   },
+   {
+    "id": "especial",
+    "nombre": "Diseño especial",
+    "precio": null
+   }
+  ],
+  "usos": [
+   "Cintura de pants y shorts",
+   "Bajo de chamarras",
+   "Prendas deportivas"
+  ],
+  "personalizacion": [
+   "Color",
+   "Ancho y largo",
+   "Franjas o letras, si el taller confirma que se pueden tejer"
+  ],
+  "estudio": {
+   "pieza": "pretina",
+   "patron": "liso",
+   "textura": "canale"
+  },
+  "buscar": "cintura resorte rib bajo",
+  "nota": null,
+  "seo": {
+   "titulo": "Pretina doble de punto tejido",
+   "descripcion": "Pretina doble de punto tejido para pants, shorts y chamarras. Precio base de {{pretina-doble}} MXN sujeto a confirmación. Fabricación por mayoreo en Moroleón."
+  }
+ },
+ {
+  "slug": "pretina-doble-hilo-3-30",
+  "estado": "publicado",
+  "familia": "pretinas-y-punos",
+  "categorias": [
+   "pretinas"
+  ],
+  "nombre": "Pretina doble hilo 3/30",
+  "resumen": "Un acabado más fino y ligero.",
+  "descripcion": "Pretina de punto tejido con hilo 3/30, para prendas que piden un acabado más delgado que la pretina doble.",
+  "aplicaciones": [
+   "pants",
+   "deportiva",
+   "casual"
+  ],
+  "imagenes": [
+   "pretina-fina-gris",
+   "pretina-doble-hilo-3-30"
+  ],
+  "variantes": [
+   {
+    "id": "base",
+    "nombre": "Lisa",
+    "precio": "pretina-330"
+   },
+   {
+    "id": "especial",
+    "nombre": "Diseño especial",
+    "precio": null
+   }
+  ],
+  "usos": [
+   "Pants y shorts ligeros",
+   "Prendas casuales",
+   "Bajo de sudaderas"
+  ],
+  "personalizacion": [
+   "Color",
+   "Ancho y largo",
+   "Franjas o letras, si el taller confirma que se pueden tejer"
+  ],
+  "estudio": {
+   "pieza": "pretina",
+   "patron": "liso",
+   "textura": "lisa"
+  },
+  "buscar": "cintura fina delgada",
+  "nota": null,
+  "seo": {
+   "titulo": "Pretina doble hilo 3/30 por mayoreo",
+   "descripcion": "Pretina de punto tejido con hilo 3/30, de acabado fino y ligero. Precio base de {{pretina-330}} MXN sujeto a confirmación. Mayoreo desde 100 piezas."
+  }
+ },
+ {
+  "slug": "punos-y-hombro",
+  "estado": "publicado",
+  "familia": "pretinas-y-punos",
+  "categorias": [
+   "punos",
+   "hombro"
+  ],
+  "nombre": "Puños y hombro",
+  "resumen": "Piezas a juego para mangas y hombros.",
+  "descripcion": "Puños y piezas de hombro de punto tejido, a juego con el cuello o la pretina. Dinos si necesitas ambas piezas o sólo una para cotizarte bien.",
+  "aplicaciones": [
+   "chamarra",
+   "polo",
+   "casual"
+  ],
+  "imagenes": [
+   "punos-marino",
+   "punos-verdes-franjas",
+   "piezas-hombro"
+  ],
+  "variantes": [
+   {
+    "id": "base",
+    "nombre": "Puños y hombro",
+    "precio": "punos-hombro"
+   },
+   {
+    "id": "punos",
+    "nombre": "Sólo puños",
+    "precio": null
+   },
+   {
+    "id": "hombro",
+    "nombre": "Sólo hombro",
+    "precio": null
+   }
+  ],
+  "usos": [
+   "Mangas de polos y chamarras",
+   "Refuerzo o detalle en hombros"
+  ],
+  "personalizacion": [
+   "Color base y color de franjas",
+   "Ancho y largo",
+   "Número y grosor de las franjas"
+  ],
+  "estudio": null,
+  "buscar": "manga hombrera",
+  "nota": "Las imágenes son una referencia de los puños y de las piezas de hombro.",
+  "seo": {
+   "titulo": "Puños y piezas de hombro de punto tejido",
+   "descripcion": "Puños tejidos y piezas para hombro a juego con tu cuello o pretina. Precio base de {{punos-hombro}} MXN sujeto a confirmación. Mayoreo desde 100 piezas."
+  }
+ },
+ {
+  "slug": "polo-tejida-blanca",
+  "estado": "publicado",
+  "familia": "prendas-de-punto",
+  "categorias": [
+   "prendas"
+  ],
+  "nombre": "Polo tejida blanca",
+  "resumen": "Textura al frente y cuello abierto.",
+  "descripcion": "Playera tipo polo de punto tejido en blanco, con textura al frente y cuello abierto. Funciona sola o debajo de un saco.",
+  "aplicaciones": [
+   "casual",
+   "polo"
+  ],
+  "imagenes": [
+   "polo-blanca",
+   "polo-blanca-cuello-abierto"
+  ],
+  "variantes": [
+   {
+    "id": "base",
+    "nombre": "Como en la imagen",
+    "precio": "prenda-punto"
+   },
+   {
+    "id": "especial",
+    "nombre": "Con cambios de diseño",
+    "precio": null
+   }
+  ],
+  "usos": [
+   "Marcas de ropa",
+   "Boutiques y distribuidores"
+  ],
+  "personalizacion": [
+   "Colores",
+   "Tallas",
+   "Diseño de rayas o textura",
+   "Etiqueta: consulta con el taller"
+  ],
+  "estudio": null,
+  "buscar": "playera camisa sueter ",
+  "nota": null,
+  "seo": {
+   "titulo": "Polo de punto tejido blanca por mayoreo",
+   "descripcion": "Playera polo de punto tejido blanca con textura y cuello abierto. Precio base de {{prenda-punto}} MXN por pieza, desde 100 piezas. Hecha en Moroleón, Guanajuato."
+  }
+ },
+ {
+  "slug": "polo-tejida-rayas-verticales",
+  "estado": "publicado",
+  "familia": "prendas-de-punto",
+  "categorias": [
+   "prendas"
+  ],
+  "nombre": "Polo tejida de rayas verticales",
+  "resumen": "Blanca con rayas y cuello azul marino.",
+  "descripcion": "Playera tipo polo de punto tejido en blanco, con rayas verticales azul marino y cuello y puños en contraste.",
+  "aplicaciones": [
+   "casual",
+   "polo"
+  ],
+  "imagenes": [
+   "polo-blanca-rayas-verticales",
+   "polo-rayas-crudo"
+  ],
+  "variantes": [
+   {
+    "id": "base",
+    "nombre": "Como en la imagen",
+    "precio": "prenda-punto"
+   },
+   {
+    "id": "especial",
+    "nombre": "Con cambios de diseño",
+    "precio": null
+   }
+  ],
+  "usos": [
+   "Marcas de ropa",
+   "Boutiques y distribuidores"
+  ],
+  "personalizacion": [
+   "Colores",
+   "Tallas",
+   "Diseño de rayas o textura",
+   "Etiqueta: consulta con el taller"
+  ],
+  "estudio": null,
+  "buscar": "playera camisa sueter retro",
+  "nota": null,
+  "seo": {
+   "titulo": "Polo tejida de rayas verticales por mayoreo",
+   "descripcion": "Polo de punto tejido blanca con rayas verticales azul marino. Precio base de {{prenda-punto}} MXN por pieza, desde 100 piezas. Hecha en Moroleón."
+  }
+ },
+ {
+  "slug": "polo-tejida-azul-marino",
+  "estado": "publicado",
+  "familia": "prendas-de-punto",
+  "categorias": [
+   "prendas"
+  ],
+  "nombre": "Polo tejida azul marino",
+  "resumen": "Textura geométrica y cuello abierto.",
+  "descripcion": "Playera tipo polo de punto tejido azul marino, con textura geométrica al frente y cuello abierto.",
+  "aplicaciones": [
+   "casual",
+   "polo"
+  ],
+  "imagenes": [
+   "polo-azul-marino-textura",
+   "polo-marino-rombos"
+  ],
+  "variantes": [
+   {
+    "id": "base",
+    "nombre": "Como en la imagen",
+    "precio": "prenda-punto"
+   },
+   {
+    "id": "especial",
+    "nombre": "Con cambios de diseño",
+    "precio": null
+   }
+  ],
+  "usos": [
+   "Marcas de ropa",
+   "Boutiques y distribuidores"
+  ],
+  "personalizacion": [
+   "Colores",
+   "Tallas",
+   "Diseño de rayas o textura",
+   "Etiqueta: consulta con el taller"
+  ],
+  "estudio": null,
+  "buscar": "playera camisa sueter ",
+  "nota": null,
+  "seo": {
+   "titulo": "Polo de punto tejido azul marino por mayoreo",
+   "descripcion": "Polo de punto tejido azul marino con textura al frente. Precio base de {{prenda-punto}} MXN por pieza, pedidos desde 100 piezas. Taller en Moroleón."
+  }
+ },
+ {
+  "slug": "playera-tejida-blanca-rayas",
+  "estado": "publicado",
+  "familia": "prendas-de-punto",
+  "categorias": [
+   "prendas"
+  ],
+  "nombre": "Playera tejida blanca con rayas",
+  "resumen": "Rayas horizontales azul marino.",
+  "descripcion": "Playera de punto tejido blanca con rayas horizontales azul marino y cuello redondo.",
+  "aplicaciones": [
+   "casual"
+  ],
+  "imagenes": [
+   "playera-blanca-rayas-azul-marino",
+   "playera-rayas-delgadas"
+  ],
+  "variantes": [
+   {
+    "id": "base",
+    "nombre": "Como en la imagen",
+    "precio": "prenda-punto"
+   },
+   {
+    "id": "especial",
+    "nombre": "Con cambios de diseño",
+    "precio": null
+   }
+  ],
+  "usos": [
+   "Marcas de ropa",
+   "Boutiques y distribuidores"
+  ],
+  "personalizacion": [
+   "Colores",
+   "Tallas",
+   "Diseño de rayas o textura",
+   "Etiqueta: consulta con el taller"
+  ],
+  "estudio": null,
+  "buscar": "playera camisa sueter ",
+  "nota": null,
+  "seo": {
+   "titulo": "Playera tejida blanca con rayas por mayoreo",
+   "descripcion": "Playera de punto tejido blanca con rayas azul marino. Precio base de {{prenda-punto}} MXN por pieza, desde 100 piezas. Hecha en Moroleón, Guanajuato."
+  }
+ },
+ {
+  "slug": "playera-tejida-marino-rayas",
+  "estado": "publicado",
+  "familia": "prendas-de-punto",
+  "categorias": [
+   "prendas"
+  ],
+  "nombre": "Playera tejida azul marino con rayas",
+  "resumen": "Rayas horizontales blancas.",
+  "descripcion": "Playera de punto tejido azul marino con rayas horizontales blancas y cuello redondo.",
+  "aplicaciones": [
+   "casual"
+  ],
+  "imagenes": [
+   "playera-azul-marino-rayas-blancas"
+  ],
+  "variantes": [
+   {
+    "id": "base",
+    "nombre": "Como en la imagen",
+    "precio": "prenda-punto"
+   },
+   {
+    "id": "especial",
+    "nombre": "Con cambios de diseño",
+    "precio": null
+   }
+  ],
+  "usos": [
+   "Marcas de ropa",
+   "Boutiques y distribuidores"
+  ],
+  "personalizacion": [
+   "Colores",
+   "Tallas",
+   "Diseño de rayas o textura",
+   "Etiqueta: consulta con el taller"
+  ],
+  "estudio": null,
+  "buscar": "playera camisa sueter ",
+  "nota": null,
+  "seo": {
+   "titulo": "Playera tejida azul marino con rayas",
+   "descripcion": "Playera de punto tejido azul marino con rayas blancas. Precio base de {{prenda-punto}} MXN por pieza, desde 100 piezas. Taller textil en Moroleón, Guanajuato."
+  }
+ }
+]
